@@ -20,7 +20,7 @@ import {
   Package,
   Printer,
   QrCode,
-  Receipt,
+  ReceiptIndianRupee,
   Search,
   ShieldCheck,
   ShoppingBag,
@@ -39,7 +39,7 @@ import { useSiteContent } from '../context/SiteContentContext';
 
 const whyChooseItems = [
   {
-    icon: Receipt,
+    icon: ReceiptIndianRupee,
     title: 'Smart GST Billing',
     desc: 'Simplify billing and manage transactions efficiently with tax-ready invoices and 80mm thermal receipts.',
   },
@@ -74,7 +74,7 @@ const softwareModules = [
   {
     title: 'GST Billing',
     tag: 'POS & Invoices',
-    icon: Receipt,
+    icon: ReceiptIndianRupee,
     desc: 'Fast table and counter billing with automatic GST tax slabs, discounts, and 80mm thermal print.',
     image: '/images/about/mod-gst-billing.jpg',
   },
@@ -230,7 +230,7 @@ const dashboardTabs = [
   { id: 'admin', label: 'Owner Admin Panel', icon: Building2 },
   { id: 'overview', label: 'Hotel Overview', icon: BarChart3 },
   { id: 'kot', label: 'KOT', icon: UtensilsCrossed },
-  { id: 'billing', label: 'Billing / Invoices', icon: Receipt },
+  { id: 'billing', label: 'Billing / Invoices', icon: ReceiptIndianRupee },
   { id: 'tables', label: 'Tables', icon: Layers },
   { id: 'menu', label: 'Menu Items', icon: Coffee },
   { id: 'payments', label: 'Payments', icon: Wallet },
@@ -292,23 +292,30 @@ function HeroDashboardSuite() {
         {/* Main Interactive Tablet Frame */}
         <div className="overflow-hidden rounded-[24px] border-[4px] border-[#E7E5E4] bg-[#FFFBF5] shadow-[0_28px_70px_-15px_rgba(67,20,7,0.28)] flex flex-col md:flex-row">
           {/* Left Dark Espresso Sidebar */}
-          <aside className="w-full md:w-52 shrink-0 bg-gradient-to-b from-[#3A1409] to-[#260B04] p-4 text-white flex flex-col justify-between">
+          <aside className="w-full md:w-52 shrink-0 bg-gradient-to-b from-[#3A1409] to-[#260B04] p-3 md:p-4 text-white flex flex-col justify-between">
             <div>
-              <div className="flex flex-col items-center border-b border-white/10 pb-3.5 mb-3">
-                <img
-                  src="/images/aajaika-logo.png"
-                  alt="Aajaika Logo"
-                  className="h-10 w-10 object-contain drop-shadow-sm"
-                />
-                <span className="mt-1.5 text-sm font-extrabold tracking-tight font-display !text-white">
-                  Aajaika
-                </span>
-                <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#F59E0B]">
-                  HOTEL &amp; RESTRO SUITE
+              <div className="flex md:flex-col items-center justify-between md:justify-center border-b border-white/10 pb-2.5 mb-2.5 md:pb-3.5 md:mb-3">
+                <div className="flex md:flex-col items-center gap-2 md:gap-0">
+                  <img
+                    src="/images/aajaika-logo.png"
+                    alt="Aajaika Logo"
+                    className="h-7 w-7 md:h-10 md:w-10 object-contain drop-shadow-sm"
+                  />
+                  <div className="flex flex-col md:items-center leading-tight">
+                    <span className="md:mt-1.5 text-sm font-extrabold tracking-tight font-display !text-white">
+                      Aajaika
+                    </span>
+                    <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#F59E0B]">
+                      HOTEL &amp; RESTRO SUITE
+                    </span>
+                  </div>
+                </div>
+                <span className="md:hidden rounded-full bg-white/10 border border-white/15 px-2 py-0.5 text-[9px] font-semibold text-[#FDE68A]">
+                  POS Preview
                 </span>
               </div>
 
-              <nav className="grid grid-cols-2 gap-1 md:grid-cols-1">
+              <nav className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-1 gap-1.5">
                 {dashboardTabs.map((tab) => {
                   const Icon = tab.icon;
                   const isActive = activeTab === tab.id;
@@ -317,11 +324,10 @@ function HeroDashboardSuite() {
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveTab(tab.id)}
-                      className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[11px] font-medium transition-all cursor-pointer ${
-                        isActive
-                          ? 'bg-gradient-to-r from-[#B45309] to-[#D97706] text-white font-semibold shadow-sm'
-                          : 'text-white/75 hover:bg-white/10 hover:text-white'
-                      }`}
+                      className={`flex items-center gap-1.5 md:gap-2 rounded-lg px-2.5 py-2 text-left text-[11px] font-medium transition-all cursor-pointer ${isActive
+                        ? 'bg-gradient-to-r from-[#B45309] to-[#D97706] text-white font-semibold shadow-sm'
+                        : 'bg-white/5 md:bg-transparent text-white/80 hover:bg-white/10 hover:text-white'
+                        }`}
                     >
                       <Icon className="h-3.5 w-3.5 shrink-0" />
                       <span className="truncate">{tab.label}</span>
@@ -349,43 +355,45 @@ function HeroDashboardSuite() {
           {/* Right Main Workspace */}
           <div className="flex-1 flex flex-col min-w-0 bg-[#FFFBF5]">
             {/* Top Amber-Terracotta Bar */}
-            <div className="bg-gradient-to-r from-[#9A4A1A] via-[#B45309] to-[#C26A27] px-4 py-3 text-white flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex items-center gap-2.5">
-                <span className="text-xs sm:text-sm font-bold tracking-tight">
-                  Aajaika Hotel &amp; Restaurant Suite
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#10B981]/25 border border-[#10B981]/50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#A7F3D0]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#10B981] animate-pulse" />
-                  LIVE
-                </span>
+            <div className="bg-gradient-to-r from-[#9A4A1A] via-[#B45309] to-[#C26A27] px-3.5 sm:px-4 py-3 text-white flex flex-col gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-xs sm:text-sm font-bold tracking-tight truncate">
+                    Aajaika Hotel &amp; Restaurant Suite
+                  </span>
+                  <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#10B981]/25 border border-[#10B981]/50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#A7F3D0]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#10B981] animate-pulse" />
+                    LIVE
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2 text-[11px]">
+                  <select
+                    aria-label="Select branch"
+                    value={branch}
+                    onChange={(e) => setBranch(e.target.value)}
+                    className="rounded-lg border border-white/25 bg-black/20 px-2 py-1 text-[11px] font-semibold text-white focus:outline-none cursor-pointer"
+                  >
+                    <option value="Main Branch" className="text-[#1C1917]">
+                      Main Branch
+                    </option>
+                    <option value="City Center" className="text-[#1C1917]">
+                      City Center
+                    </option>
+                  </select>
+                  <span className="hidden sm:inline-flex rounded-lg border border-white/20 bg-black/15 px-2.5 py-1 text-[10px] font-medium text-white/90">
+                    Active · 356 Days Left
+                  </span>
+                  <Link
+                    to="/pricing"
+                    className="rounded-lg bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-2.5 py-1 text-[11px] font-bold text-[#431407] shadow-xs hover:brightness-105"
+                  >
+                    Upgrade
+                  </Link>
+                </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                <select
-                  aria-label="Select branch"
-                  value={branch}
-                  onChange={(e) => setBranch(e.target.value)}
-                  className="rounded-lg border border-white/25 bg-black/20 px-2.5 py-1 text-[11px] font-semibold text-white focus:outline-none cursor-pointer"
-                >
-                  <option value="Main Branch" className="text-[#1C1917]">
-                    Main Branch
-                  </option>
-                  <option value="City Center" className="text-[#1C1917]">
-                    City Center
-                  </option>
-                </select>
-                <span className="hidden sm:inline-flex rounded-lg border border-white/20 bg-black/15 px-2.5 py-1 text-[10px] font-medium text-white/90">
-                  Active · 356 Days Left
-                </span>
-                <Link
-                  to="/pricing"
-                  className="rounded-lg bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-3 py-1 text-[11px] font-bold text-[#431407] shadow-xs hover:brightness-105"
-                >
-                  Upgrade
-                </Link>
-              </div>
-
-              <div className="w-full relative mt-0.5">
+              <div className="w-full relative">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/70" />
                 <input
                   type="text"
@@ -398,7 +406,7 @@ function HeroDashboardSuite() {
             </div>
 
             {/* Interactive Dashboard Content */}
-            <div className="p-4 sm:p-5 space-y-4">
+            <div className="p-3 sm:p-5 space-y-3 sm:space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm sm:text-base font-extrabold text-[#1C1917] font-display">
                   {dashboardTabs.find((t) => t.id === activeTab)?.label || 'Dashboard'}
@@ -415,7 +423,7 @@ function HeroDashboardSuite() {
                   { label: "Today's Orders", value: metrics.orders, icon: ShoppingBag, tint: 'bg-[#EFF6FF] text-[#2563EB]' },
                   { label: 'Available Tables', value: metrics.available, icon: Calendar, tint: 'bg-[#ECFDF5] text-[#059669]' },
                   { label: 'Occupied Tables', value: metrics.occupied, icon: UtensilsCrossed, tint: 'bg-[#FEF2F2] text-[#DC2626]' },
-                  { label: 'Bill Requests', value: metrics.billRequests, icon: Receipt, tint: 'bg-[#FEF2F2] text-[#E11D48]' },
+                  { label: 'Bill Requests', value: metrics.billRequests, icon: ReceiptIndianRupee, tint: 'bg-[#FEF2F2] text-[#E11D48]' },
                   { label: 'Total Customers', value: metrics.customers, icon: Users, tint: 'bg-[#F5F5F4] text-[#57534E]' },
                   { label: 'Avg Bill Value', value: metrics.avgBill, icon: TrendingUp, tint: 'bg-[#F3E8FF] text-[#7C3AED]' },
                   { label: 'Total Collection', value: metrics.collection, icon: ShieldCheck, tint: 'bg-[#FEFCE8] text-[#CA8A04]' },
@@ -463,13 +471,12 @@ function HeroDashboardSuite() {
                         <button
                           type="button"
                           onClick={() => toggleKotStatus(kot.id)}
-                          className={`rounded-full px-2.5 py-1 text-[10px] font-bold cursor-pointer transition-colors ${
-                            kot.status === 'Served'
-                              ? 'bg-[#ECFDF5] text-[#059669]'
-                              : kot.status === 'Ready'
+                          className={`rounded-full px-2.5 py-1 text-[10px] font-bold cursor-pointer transition-colors ${kot.status === 'Served'
+                            ? 'bg-[#ECFDF5] text-[#059669]'
+                            : kot.status === 'Ready'
                               ? 'bg-[#FFF7ED] text-[#B45309]'
                               : 'bg-[#FEF2F2] text-[#DC2626]'
-                          }`}
+                            }`}
                         >
                           {kot.status}
                         </button>
@@ -483,7 +490,7 @@ function HeroDashboardSuite() {
                     <span>Live Floor Tables &amp; QR Self-Ordering</span>
                     <span className="text-[10px] font-semibold text-[#059669]">Cash · UPI · Card</span>
                   </div>
-                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
                     {[
                       { num: 'T-01', state: 'Occupied', cls: 'border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]' },
                       { num: 'T-02', state: 'QR Order', cls: 'border-[#FED7AA] bg-[#FFF7ED] text-[#B45309]' },
@@ -505,7 +512,7 @@ function HeroDashboardSuite() {
                     <span>Recent GST Invoices &amp; Thermal Receipts</span>
                     <span className="text-[10px] font-semibold text-[#B45309]">80mm + A4 GST</span>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                     {[
                       { inv: 'INV-8841', table: 'Table 02', amt: '₹1,240', tax: 'CGST + SGST 5%', badge: 'Paid · UPI' },
                       { inv: 'INV-8842', table: 'Table 09', amt: '₹1,890', tax: 'CGST + SGST 5%', badge: 'Bill Ready' },
@@ -516,10 +523,12 @@ function HeroDashboardSuite() {
                           <span>{bill.inv}</span>
                           <span>{bill.amt}</span>
                         </div>
-                        <p className="text-[10px] text-[#57534E] mt-0.5">{bill.table} · {bill.tax}</p>
-                        <span className="mt-1.5 inline-block rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[9px] font-bold text-[#059669]">
-                          {bill.badge}
-                        </span>
+                        <div className="mt-1 flex items-center justify-between gap-2">
+                          <p className="text-[10px] text-[#57534E] truncate">{bill.table} · {bill.tax}</p>
+                          <span className="shrink-0 rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[9px] font-bold text-[#059669]">
+                            {bill.badge}
+                          </span>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -530,7 +539,7 @@ function HeroDashboardSuite() {
                     <span>Menu Catalogue &amp; Live Availability</span>
                     <span className="text-[10px] font-semibold text-[#059669]">Real-Time Toggle</span>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                     {[
                       { item: 'Paneer Tikka Masala', cat: 'Main Course', price: '₹280', status: 'In Stock' },
                       { item: 'Special Veg Biryani', cat: 'Rice & Biryani', price: '₹240', status: 'In Stock' },
@@ -580,9 +589,14 @@ function HeroDashboardSuite() {
                       { name: 'Basmati Rice (Aged)', stock: '45 kg', vendor: 'Agro Foods' },
                       { name: 'Cooking Oil & Spices', stock: '24 L', vendor: 'Metro Supply' },
                     ].map((s) => (
-                      <div key={s.name} className="rounded-lg border border-[#E7E5E4] bg-[#FFFBF5] p-2.5">
-                        <p className="font-bold text-[#1C1917]">{s.name}</p>
-                        <p className="text-[10px] text-[#57534E] mt-0.5">{s.vendor} · Stock: <strong className="text-[#059669]">{s.stock}</strong></p>
+                      <div key={s.name} className="rounded-lg border border-[#E7E5E4] bg-[#FFFBF5] p-2.5 flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="font-bold text-[#1C1917] truncate">{s.name}</p>
+                          <p className="text-[10px] text-[#57534E] mt-0.5 truncate">{s.vendor}</p>
+                        </div>
+                        <span className="shrink-0 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] px-2.5 py-0.5 text-[10px] font-bold text-[#059669]">
+                          {s.stock}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -700,37 +714,37 @@ export default function About({ previewAboutData = null } = {}) {
   const activeWhyChoose =
     Array.isArray(aboutData.whyChooseList) && aboutData.whyChooseList.length > 0
       ? aboutData.whyChooseList.map((item, idx) => ({
-          ...(whyChooseItems[idx] || { icon: CheckCircle2 }),
-          ...item,
-          icon: whyChooseItems[idx]?.icon || CheckCircle2,
-        }))
+        ...(whyChooseItems[idx] || { icon: CheckCircle2 }),
+        ...item,
+        icon: whyChooseItems[idx]?.icon || CheckCircle2,
+      }))
       : whyChooseItems;
 
   const activeModules =
     Array.isArray(aboutData.modulesList) && aboutData.modulesList.length > 0
       ? aboutData.modulesList.map((item, idx) => ({
-          ...(softwareModules[idx] || { icon: Layers, image: '/images/about/mod-gst-billing.jpg' }),
-          ...item,
-          icon: softwareModules[idx]?.icon || Layers,
-        }))
+        ...(softwareModules[idx] || { icon: Layers, image: '/images/about/mod-gst-billing.jpg' }),
+        ...item,
+        icon: softwareModules[idx]?.icon || Layers,
+      }))
       : softwareModules;
 
   const activeValues =
     Array.isArray(aboutData.valuesList) && aboutData.valuesList.length > 0
       ? aboutData.valuesList.map((item, idx) => ({
-          ...(coreValues[idx] || { icon: CheckCircle2 }),
-          ...item,
-          icon: coreValues[idx]?.icon || CheckCircle2,
-        }))
+        ...(coreValues[idx] || { icon: CheckCircle2 }),
+        ...item,
+        icon: coreValues[idx]?.icon || CheckCircle2,
+      }))
       : coreValues;
 
   const activeServe =
     Array.isArray(aboutData.serveList) && aboutData.serveList.length > 0
       ? aboutData.serveList.map((item, idx) => ({
-          ...(foodBusinesses[idx] || { icon: UtensilsCrossed, image: '/images/about/about-serve-restaurants.png' }),
-          ...item,
-          icon: foodBusinesses[idx]?.icon || UtensilsCrossed,
-        }))
+        ...(foodBusinesses[idx] || { icon: UtensilsCrossed, image: '/images/about/about-serve-restaurants.png' }),
+        ...item,
+        icon: foodBusinesses[idx]?.icon || UtensilsCrossed,
+      }))
       : foodBusinesses;
 
   useDocumentTitle(
@@ -795,22 +809,22 @@ export default function About({ previewAboutData = null } = {}) {
               </span>
             </h1>
 
-            <p className="mx-auto max-w-2xl text-base sm:text-lg text-[#57534E] leading-relaxed">
+            <p className="mx-auto max-w-2xl text-sm sm:text-lg text-[#57534E] leading-relaxed px-2 sm:px-0">
               {aboutData.heroSubtitle ||
                 'Aajaika is a modern restaurant management software solution designed to simplify daily business operations, improve efficiency, and help restaurant owners manage their businesses with confidence.'}
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+            <div className="mx-auto grid max-w-xs grid-cols-1 items-center justify-center gap-3 pt-2 sm:flex sm:max-w-none sm:flex-wrap sm:gap-3.5">
               <Button
                 to="/features"
                 variant="primary"
                 size="lg"
-                className="bg-gradient-to-r from-[#2B0C04] to-[#431407] shadow-lg shadow-[#431407]/20"
+                className="w-full sm:w-auto bg-gradient-to-r from-[#2B0C04] to-[#431407] shadow-lg shadow-[#431407]/20"
               >
                 {aboutData.primaryCta || 'Explore Our Software'}
                 <ArrowRight className="h-4 w-4" />
               </Button>
-              <Button to="/contact" variant="secondary" size="lg" className="bg-[#FFFFFF]">
+              <Button to="/contact" variant="secondary" size="lg" className="w-full sm:w-auto bg-[#FFFFFF]">
                 {aboutData.secondaryCta || 'Contact Us'}
               </Button>
             </div>
@@ -866,7 +880,7 @@ export default function About({ previewAboutData = null } = {}) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
                 {[
                   {
-                    icon: Receipt,
+                    icon: ReceiptIndianRupee,
                     title: 'Unified Billing & KOT',
                     desc: 'Connect dining tables, kitchen tickets, and counter billing seamlessly.',
                   },
@@ -890,13 +904,14 @@ export default function About({ previewAboutData = null } = {}) {
                   return (
                     <div
                       key={highlight.title}
-                      className="group rounded-2xl border border-[#E7E5E4] bg-gradient-to-b from-[#FFFFFF] to-[#FFFBF5] p-4 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#FDBA74] hover:shadow-lg hover:shadow-[#7C2D12]/10"
+                      tabIndex={0}
+                      className="group rounded-2xl border border-[#E7E5E4] bg-gradient-to-b from-[#FFFFFF] to-[#FFFBF5] p-4 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#FDBA74] hover:shadow-lg hover:shadow-[#7C2D12]/10 active:-translate-y-1 active:border-[#FDBA74] active:shadow-lg active:shadow-[#7C2D12]/10 focus:-translate-y-1 focus:border-[#FDBA74] focus:shadow-lg focus:outline-none"
                     >
                       <div className="flex items-center gap-2.5">
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#B45309] border border-[#FED7AA] transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-[#7C2D12] group-hover:to-[#D97706] group-hover:text-white group-hover:border-transparent">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#B45309] border border-[#FED7AA] transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-[#7C2D12] group-hover:to-[#D97706] group-hover:text-white group-hover:border-transparent group-active:bg-gradient-to-br group-active:from-[#7C2D12] group-active:to-[#D97706] group-active:text-white group-active:border-transparent group-focus:bg-gradient-to-br group-focus:from-[#7C2D12] group-focus:to-[#D97706] group-focus:text-white group-focus:border-transparent">
                           <Icon className="h-4 w-4" />
                         </span>
-                        <h3 className="text-sm font-bold text-[#1C1917] transition-colors group-hover:text-[#7C2D12]">
+                        <h3 className="text-sm font-bold text-[#1C1917] transition-colors group-hover:text-[#7C2D12] group-active:text-[#7C2D12] group-focus:text-[#7C2D12]">
                           {highlight.title}
                         </h3>
                       </div>
@@ -946,10 +961,10 @@ export default function About({ previewAboutData = null } = {}) {
                 {(Array.isArray(aboutData.missionPoints) && aboutData.missionPoints.length > 0
                   ? aboutData.missionPoints
                   : [
-                      'Reduce Manual Paperwork',
-                      'Speed Up Kitchen & Billing Flow',
-                      'Simplify Daily Closing Reports',
-                    ]
+                    'Reduce Manual Paperwork',
+                    'Speed Up Kitchen & Billing Flow',
+                    'Simplify Daily Closing Reports',
+                  ]
                 ).map((point) => (
                   <div
                     key={point}
@@ -977,7 +992,7 @@ export default function About({ previewAboutData = null } = {}) {
       </section>
 
       {/* 4. Our Vision Section (Split Layout) */}
-      <section className="py-10 sm:py-12 bg-[#FFFBF5] border-b border-[#E6DDD0]">
+      <section id="multi-branch" className="scroll-mt-24 py-10 sm:py-12 bg-[#FFFBF5] border-b border-[#E6DDD0]">
         <PageContainer>
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <motion.div {...fadeUp} className="lg:col-span-6 order-2 lg:order-1">
@@ -1078,33 +1093,35 @@ export default function About({ previewAboutData = null } = {}) {
               return (
                 <motion.div
                   key={item.title}
+                  tabIndex={0}
                   initial={{ opacity: 0, y: 22 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.4, delay: idx * 0.07, ease: 'easeOut' }}
                   whileHover={{ y: -6, scale: 1.01 }}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-[#E7E5E4] bg-gradient-to-b from-[#FFFFFF] via-[#FFFFFF] to-[#FFFBF5] p-6 sm:p-7 shadow-[0_8px_24px_-12px_rgba(67,20,7,0.12)] transition-all duration-300 hover:border-[#FDBA74] hover:shadow-[0_24px_48px_-16px_rgba(124,45,18,0.2)]"
+                  whileTap={{ y: -6, scale: 1.01 }}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-[#E7E5E4] bg-gradient-to-b from-[#FFFFFF] via-[#FFFFFF] to-[#FFFBF5] p-6 sm:p-7 shadow-[0_8px_24px_-12px_rgba(67,20,7,0.12)] transition-all duration-300 hover:border-[#FDBA74] hover:shadow-[0_24px_48px_-16px_rgba(124,45,18,0.2)] active:border-[#FDBA74] active:shadow-[0_24px_48px_-16px_rgba(124,45,18,0.2)] focus:border-[#FDBA74] focus:shadow-[0_24px_48px_-16px_rgba(124,45,18,0.2)] focus:outline-none"
                 >
                   {/* Top Gradient Accent Bar */}
-                  <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#F5EFE6] via-[#FED7AA] to-[#F5EFE6] transition-all duration-300 group-hover:h-1.5 group-hover:from-[#7C2D12] group-hover:via-[#F59E0B] group-hover:to-[#EA580C]" />
+                  <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#F5EFE6] via-[#FED7AA] to-[#F5EFE6] transition-all duration-300 group-hover:h-1.5 group-hover:from-[#7C2D12] group-hover:via-[#F59E0B] group-hover:to-[#EA580C] group-active:h-1.5 group-active:from-[#7C2D12] group-active:via-[#F59E0B] group-active:to-[#EA580C] group-focus:h-1.5 group-focus:from-[#7C2D12] group-focus:via-[#F59E0B] group-focus:to-[#EA580C]" />
 
                   {/* Subtle Hover Glow */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#F59E0B]/0 blur-2xl transition-all duration-500 group-hover:bg-[#F59E0B]/18"
+                    className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#F59E0B]/0 blur-2xl transition-all duration-500 group-hover:bg-[#F59E0B]/18 group-active:bg-[#F59E0B]/18 group-focus:bg-[#F59E0B]/18"
                   />
 
                   <div className="relative">
                     <div className="flex items-center justify-between">
-                      <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#FED7AA] bg-gradient-to-br from-[#FFF7ED] to-[#FFEDD5] text-[#9A3412] shadow-xs transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 group-hover:border-transparent group-hover:bg-gradient-to-br group-hover:from-[#7C2D12] group-hover:to-[#D97706] group-hover:text-white group-hover:shadow-md">
+                      <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#FED7AA] bg-gradient-to-br from-[#FFF7ED] to-[#FFEDD5] text-[#9A3412] shadow-xs transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 group-hover:border-transparent group-hover:bg-gradient-to-br group-hover:from-[#7C2D12] group-hover:to-[#D97706] group-hover:text-white group-hover:shadow-md group-active:scale-110 group-active:rotate-3 group-active:border-transparent group-active:bg-gradient-to-br group-active:from-[#7C2D12] group-active:to-[#D97706] group-active:text-white group-active:shadow-md group-focus:scale-110 group-focus:rotate-3 group-focus:border-transparent group-focus:bg-gradient-to-br group-focus:from-[#7C2D12] group-focus:to-[#D97706] group-focus:text-white group-focus:shadow-md">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <span className="rounded-full border border-[#F5EFE6] bg-[#FFFBF5] px-2.5 py-0.5 text-[11px] font-extrabold tracking-wider text-[#B45309] transition-colors duration-300 group-hover:border-[#FED7AA] group-hover:bg-[#FFF7ED] group-hover:text-[#7C2D12]">
+                      <span className="rounded-full border border-[#F5EFE6] bg-[#FFFBF5] px-2.5 py-0.5 text-[11px] font-extrabold tracking-wider text-[#B45309] transition-colors duration-300 group-hover:border-[#FED7AA] group-hover:bg-[#FFF7ED] group-hover:text-[#7C2D12] group-active:border-[#FED7AA] group-active:bg-[#FFF7ED] group-active:text-[#7C2D12] group-focus:border-[#FED7AA] group-focus:bg-[#FFF7ED] group-focus:text-[#7C2D12]">
                         {num}
                       </span>
                     </div>
 
-                    <h3 className="mt-5 text-lg font-bold text-[#1C1917] font-display transition-colors duration-200 group-hover:text-[#7C2D12]">
+                    <h3 className="mt-5 text-lg font-bold text-[#1C1917] font-display transition-colors duration-200 group-hover:text-[#7C2D12] group-active:text-[#7C2D12] group-focus:text-[#7C2D12]">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-sm text-[#57534E] leading-relaxed">{item.desc}</p>
@@ -1112,7 +1129,7 @@ export default function About({ previewAboutData = null } = {}) {
 
                   {/* Animated Bottom Progress Accent */}
                   <div className="mt-6 h-0.5 w-full overflow-hidden rounded-full bg-[#F5EFE6]">
-                    <div className="h-full w-10 rounded-full bg-gradient-to-r from-[#B45309] to-[#F59E0B] transition-all duration-500 ease-out group-hover:w-full" />
+                    <div className="h-full w-10 rounded-full bg-gradient-to-r from-[#B45309] to-[#F59E0B] transition-all duration-500 ease-out group-hover:w-full group-active:w-full group-focus:w-full" />
                   </div>
                 </motion.div>
               );
@@ -1139,21 +1156,23 @@ export default function About({ previewAboutData = null } = {}) {
               return (
                 <motion.div
                   key={mod.title}
+                  tabIndex={0}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.38, delay: idx * 0.05, ease: 'easeOut' }}
                   whileHover={{ y: -6 }}
-                  className="group relative flex flex-col overflow-hidden rounded-[20px] border border-[#E7E5E4] bg-gradient-to-b from-[#FFFFFF] to-[#FFFBF5] shadow-[0_8px_24px_-12px_rgba(67,20,7,0.12)] transition-all duration-300 hover:border-[#FDBA74] hover:shadow-[0_22px_44px_-16px_rgba(124,45,18,0.22)]"
+                  whileTap={{ y: -6 }}
+                  className="group relative flex flex-col overflow-hidden rounded-[20px] border border-[#E7E5E4] bg-gradient-to-b from-[#FFFFFF] to-[#FFFBF5] shadow-[0_8px_24px_-12px_rgba(67,20,7,0.12)] transition-all duration-300 hover:border-[#FDBA74] hover:shadow-[0_22px_44px_-16px_rgba(124,45,18,0.22)] active:border-[#FDBA74] active:shadow-[0_22px_44px_-16px_rgba(124,45,18,0.22)] focus:border-[#FDBA74] focus:shadow-[0_22px_44px_-16px_rgba(124,45,18,0.22)] focus:outline-none"
                 >
-                  <div className="relative h-44 overflow-hidden bg-[#FFF7ED] border-b border-[#E7E5E4]">
+                  <div className="relative h-48 overflow-hidden bg-[#FFF7ED] border-b border-[#E7E5E4]">
                     <img
                       src={mod.image}
                       alt={`${mod.title} module in Aajaika`}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-108"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-108 group-active:scale-108 group-focus:scale-108"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#2B0C04]/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#2B0C04]/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-active:opacity-100 group-focus:opacity-100" />
                     <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-[#FED7AA] bg-white/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#9A3412] shadow-xs backdrop-blur-sm">
                       <Icon className="h-3 w-3 text-[#B45309]" />
                       {mod.tag}
@@ -1161,14 +1180,14 @@ export default function About({ previewAboutData = null } = {}) {
                   </div>
                   <div className="flex-1 p-5 flex flex-col justify-between">
                     <div>
-                      <h3 className="text-base font-bold text-[#1C1917] font-display transition-colors group-hover:text-[#7C2D12]">
+                      <h3 className="text-base font-bold text-[#1C1917] font-display transition-colors group-hover:text-[#7C2D12] group-active:text-[#7C2D12] group-focus:text-[#7C2D12]">
                         {mod.title}
                       </h3>
                       <p className="mt-1.5 text-xs sm:text-[13px] text-[#57534E] leading-relaxed">
                         {mod.desc}
                       </p>
                     </div>
-                    <div className="mt-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#B45309] to-[#F59E0B] transition-all duration-500 group-hover:w-full" />
+                    <div className="mt-4 h-0.5 w-8 rounded-full bg-gradient-to-r from-[#B45309] to-[#F59E0B] transition-all duration-500 group-hover:w-full group-active:w-full group-focus:w-full" />
                   </div>
                 </motion.div>
               );
@@ -1201,29 +1220,31 @@ export default function About({ previewAboutData = null } = {}) {
               return (
                 <motion.div
                   key={val.title}
+                  tabIndex={0}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.4, delay: idx * 0.07, ease: 'easeOut' }}
                   whileHover={{ y: -5, scale: 1.01 }}
-                  className="group relative flex items-start gap-4 overflow-hidden rounded-[20px] border border-[#E7E5E4] bg-gradient-to-br from-[#FFFFFF] via-[#FFFDF9] to-[#FFF7ED]/70 p-6 shadow-[0_8px_24px_-12px_rgba(67,20,7,0.1)] transition-all duration-300 hover:border-[#FDBA74] hover:shadow-[0_22px_44px_-16px_rgba(124,45,18,0.2)]"
+                  whileTap={{ y: -5, scale: 1.01 }}
+                  className="group relative flex items-start gap-4 overflow-hidden rounded-[20px] border border-[#E7E5E4] bg-gradient-to-br from-[#FFFFFF] via-[#FFFDF9] to-[#FFF7ED]/70 p-6 shadow-[0_8px_24px_-12px_rgba(67,20,7,0.1)] transition-all duration-300 hover:border-[#FDBA74] hover:shadow-[0_22px_44px_-16px_rgba(124,45,18,0.2)] active:border-[#FDBA74] active:shadow-[0_22px_44px_-16px_rgba(124,45,18,0.2)] focus:border-[#FDBA74] focus:shadow-[0_22px_44px_-16px_rgba(124,45,18,0.2)] focus:outline-none"
                 >
                   {/* Left Vertical Gradient Accent Bar */}
-                  <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#FED7AA] via-[#F59E0B]/60 to-[#FED7AA] transition-all duration-300 group-hover:w-1.5 group-hover:from-[#7C2D12] group-hover:via-[#F59E0B] group-hover:to-[#EA580C]" />
+                  <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#FED7AA] via-[#F59E0B]/60 to-[#FED7AA] transition-all duration-300 group-hover:w-1.5 group-hover:from-[#7C2D12] group-hover:via-[#F59E0B] group-hover:to-[#EA580C] group-active:w-1.5 group-active:from-[#7C2D12] group-active:via-[#F59E0B] group-active:to-[#EA580C] group-focus:w-1.5 group-focus:from-[#7C2D12] group-focus:via-[#F59E0B] group-focus:to-[#EA580C]" />
 
                   {/* Watermark Index Number */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute right-4 top-3 font-display text-2xl font-extrabold text-[#EFE7DC] transition-colors duration-300 group-hover:text-[#FDE68A]"
+                    className="pointer-events-none absolute right-4 top-3 font-display text-2xl font-extrabold text-[#EFE7DC] transition-colors duration-300 group-hover:text-[#FDE68A] group-active:text-[#FDE68A] group-focus:text-[#FDE68A]"
                   >
                     {num}
                   </span>
 
-                  <div className="relative inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#431407] to-[#9A3412] text-[#FCD34D] shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:from-[#7C2D12] group-hover:to-[#D97706] group-hover:text-white group-hover:shadow-md group-hover:shadow-[#B45309]/25">
+                  <div className="relative inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#431407] to-[#9A3412] text-[#FCD34D] shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:from-[#7C2D12] group-hover:to-[#D97706] group-hover:text-white group-hover:shadow-md group-hover:shadow-[#B45309]/25 group-active:scale-110 group-active:-rotate-3 group-active:from-[#7C2D12] group-active:to-[#D97706] group-active:text-white group-active:shadow-md group-focus:scale-110 group-focus:-rotate-3 group-focus:from-[#7C2D12] group-focus:to-[#D97706] group-focus:text-white group-focus:shadow-md">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="relative pr-6">
-                    <h3 className="text-lg font-bold text-[#1C1917] font-display transition-colors duration-200 group-hover:text-[#7C2D12]">
+                    <h3 className="text-lg font-bold text-[#1C1917] font-display transition-colors duration-200 group-hover:text-[#7C2D12] group-active:text-[#7C2D12] group-focus:text-[#7C2D12]">
                       {val.title}
                     </h3>
                     <p className="mt-1.5 text-sm text-[#57534E] leading-relaxed">{val.desc}</p>
@@ -1254,23 +1275,25 @@ export default function About({ previewAboutData = null } = {}) {
               return (
                 <motion.div
                   key={biz.title}
+                  tabIndex={0}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.4, delay: idx * 0.06, ease: 'easeOut' }}
                   whileHover={{ y: -6 }}
-                  className={`group overflow-hidden rounded-[22px] border border-[#E7E5E4] bg-gradient-to-b from-[#FFFFFF] to-[#FFFBF5] shadow-[0_10px_28px_-14px_rgba(67,20,7,0.14)] transition-all duration-300 hover:border-[#FDBA74] hover:shadow-[0_24px_48px_-16px_rgba(124,45,18,0.22)] ${spanClass}`}
+                  whileTap={{ y: -6 }}
+                  className={`group overflow-hidden rounded-[22px] border border-[#E7E5E4] bg-gradient-to-b from-[#FFFFFF] to-[#FFFBF5] shadow-[0_10px_28px_-14px_rgba(67,20,7,0.14)] transition-all duration-300 hover:border-[#FDBA74] hover:shadow-[0_24px_48px_-16px_rgba(124,45,18,0.22)] active:border-[#FDBA74] active:shadow-[0_24px_48px_-16px_rgba(124,45,18,0.22)] focus:border-[#FDBA74] focus:shadow-[0_24px_48px_-16px_rgba(124,45,18,0.22)] focus:outline-none ${spanClass}`}
                 >
-                  <div className="relative h-56 overflow-hidden bg-[#FFF7ED]">
+                  <div className="relative h-60 overflow-hidden bg-[#FFF7ED]">
                     <img
                       src={biz.image}
                       alt={biz.title}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-108"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-108 group-active:scale-108 group-focus:scale-108"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#2B0C04]/85 via-[#2B0C04]/25 to-transparent" />
                     <div className="absolute bottom-3.5 left-4 right-4 flex items-center gap-2.5 text-white">
-                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F59E0B] to-[#D97706] text-[#431407] shadow-md transition-transform duration-300 group-hover:scale-110">
+                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F59E0B] to-[#D97706] text-[#431407] shadow-md transition-transform duration-300 group-hover:scale-110 group-active:scale-110 group-focus:scale-110">
                         <Icon className="h-4 w-4" />
                       </span>
                       <h3 className="text-base sm:text-lg font-bold text-white font-display">
@@ -1369,14 +1392,14 @@ export default function About({ previewAboutData = null } = {}) {
                 </p>
 
                 {/* 2x2 Checkmark Highlights */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 max-w-md pt-1">
+                <div className="grid grid-cols-2 gap-x-3 sm:gap-x-6 gap-y-2 max-w-md pt-1">
                   {[
                     '28 Days Free Trial',
                     'No Credit Card Required',
                     'GST Ready',
                     'Free Setup Support',
                   ].map((item) => (
-                    <div key={item} className="flex items-center gap-2.5 text-sm font-medium text-white/90">
+                    <div key={item} className="flex items-center gap-2 text-xs sm:text-sm font-medium text-white/90">
                       <span className="inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#10B981] text-white">
                         <CheckCircle2 className="h-3 w-3" />
                       </span>
@@ -1386,7 +1409,7 @@ export default function About({ previewAboutData = null } = {}) {
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
                   <Link
                     to="/contact?enquiry=demo"
                     className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-gradient-to-r from-[#EA580C] to-[#F59E0B] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#F59E0B]/25 transition-all hover:brightness-110"
@@ -1412,9 +1435,9 @@ export default function About({ previewAboutData = null } = {}) {
 
               {/* Right Tilted Tablet Mockup with Real Aajaika Dashboard & Floating Badges */}
               <div className="lg:col-span-5 relative flex items-center justify-center py-6">
-                <div className="relative w-full max-w-[420px] rotate-2 transition-transform duration-500 hover:rotate-0">
+                <div className="relative w-full max-w-[420px] lg:rotate-2 transition-transform duration-500 hover:rotate-0">
                   <div className="overflow-hidden rounded-[20px] border-[5px] border-[#5C2412] bg-[#FFFFFF] shadow-2xl flex">
-                    <div className="w-24 shrink-0 bg-[#2A0B03] p-3 flex flex-col justify-between text-white">
+                    <div className="w-20 sm:w-24 shrink-0 bg-[#2A0B03] p-2 sm:p-3 flex flex-col justify-between text-white">
                       <div className="space-y-2.5">
                         <div className="flex items-center gap-1.5 border-b border-white/10 pb-2">
                           <img
@@ -1447,7 +1470,7 @@ export default function About({ previewAboutData = null } = {}) {
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-3 gap-2">
+                      <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                         <div className="rounded-lg border border-[#E7E5E4] bg-white p-2">
                           <p className="text-[8px] font-medium text-[#78716C]">Today&apos;s Sales</p>
                           <p className="text-[11px] font-extrabold text-[#B45309]">₹48,250</p>
@@ -1486,12 +1509,12 @@ export default function About({ previewAboutData = null } = {}) {
                     </div>
                   </div>
 
-                  <div className="absolute -right-3 -top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#431407]/95 px-3 py-1.5 text-[11px] font-semibold text-white shadow-lg backdrop-blur-sm">
+                  <div className="absolute right-2 sm:-right-3 -top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#431407]/95 px-3 py-1.5 text-[11px] font-semibold text-white shadow-lg backdrop-blur-sm">
                     <QrCode className="h-3.5 w-3.5 text-[#F59E0B]" />
                     <span>QR Table Order</span>
                   </div>
 
-                  <div className="absolute -right-5 top-1/2 -translate-y-1/2 flex items-center gap-2.5 rounded-[12px] border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-[#1C1917] shadow-xl">
+                  <div className="hidden sm:flex absolute -right-5 top-1/2 -translate-y-1/2 items-center gap-2.5 rounded-[12px] border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-[#1C1917] shadow-xl">
                     <div>
                       <p className="text-xs font-extrabold text-[#059669]">+18%</p>
                       <p className="text-[10px] font-medium text-[#78716C]">Today&apos;s Sales</p>
@@ -1507,7 +1530,7 @@ export default function About({ previewAboutData = null } = {}) {
                     </svg>
                   </div>
 
-                  <div className="absolute -left-4 -bottom-3 inline-flex items-center gap-2 rounded-[10px] border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-1.5 text-xs font-bold text-[#059669] shadow-xl">
+                  <div className="absolute left-2 sm:-left-4 -bottom-3 inline-flex items-center gap-2 rounded-[10px] border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-1.5 text-xs font-bold text-[#059669] shadow-xl">
                     <FileCheck2 className="h-4 w-4 text-[#10B981]" />
                     <span>GST Invoice Ready</span>
                   </div>

@@ -7,7 +7,7 @@ import {
   Plus,
   Trash2,
   Upload,
-  Sparkles,
+  Info,
   Compass,
   HeartHandshake,
   Layers,
@@ -169,7 +169,9 @@ function ImageField({ label, value, onChange, onUpload, uploading }) {
 
 function AboutPageCmsInner() {
   const [activeSection, setActiveSection] = useState('hero');
-  const [previewMode, setPreviewMode] = useState('desktop');
+  const [previewMode, setPreviewMode] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 'mobile' : 'desktop'
+  );
   const [data, setData] = useState(DEFAULT_ABOUT);
   const [saving, setSaving] = useState(false);
   const [uploadingKey, setUploadingKey] = useState(null);
@@ -316,7 +318,7 @@ function AboutPageCmsInner() {
           className="xl:col-span-6 rounded-2xl border border-[#E2E8F0] bg-white shadow-2xs overflow-hidden"
         >
           <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-[#E2E8F0] bg-[#F8FAFC] p-3">
-            <div className="flex flex-wrap gap-1.5">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
               {SECTIONS.map((sec) => (
                 <button
                   key={sec.id}
@@ -362,7 +364,7 @@ function AboutPageCmsInner() {
               <>
                 <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-2xs space-y-3.5">
                   <div className="flex items-center gap-2 border-b border-[#E2E8F0] pb-2">
-                    <Sparkles className="h-4 w-4 text-[#6366F1]" />
+                    <Info className="h-4 w-4 text-[#6366F1]" />
                     <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#4338CA]">About Hero</span>
                   </div>
                   <div>
@@ -712,7 +714,7 @@ function AboutPageCmsInner() {
         </form>
 
         {/* RIGHT: Live Preview */}
-        <div className="xl:col-span-6 sticky top-20 rounded-2xl border border-[#E7E5E4] bg-white shadow-sm overflow-hidden">
+        <div className="xl:col-span-6 xl:sticky xl:top-20 rounded-2xl border border-[#E7E5E4] bg-white shadow-sm overflow-hidden">
           <div className="flex items-center justify-between border-b border-[#E7E5E4] bg-[#FFFBF5] px-4 py-2.5">
             <div className="flex items-center gap-2 text-xs font-bold text-[#7C2D12]">
               <Eye className="h-4 w-4 text-[#B45309]" />

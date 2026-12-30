@@ -67,7 +67,7 @@ export default function Features() {
     <div className="pb-20">
       {/* Hero Header with Uploaded Background Image + Left-Aligned Content + Orbiting Feature Slides */}
       <section
-        className="relative overflow-hidden border-b border-[#E7E5E4] bg-cover bg-center bg-no-repeat py-12 sm:py-16 lg:py-20"
+        className="relative overflow-hidden border-b border-[#E7E5E4] bg-cover bg-center bg-no-repeat py-10 sm:py-12 lg:py-14"
         style={{ backgroundImage: "url('/images/features-hero-bg.svg')" }}
       >
         {/* Subtle readability wash on mobile/left white-space */}
@@ -78,29 +78,30 @@ export default function Features() {
 
         <PageContainer className="relative">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            {/* Left Column: Aligned in the white space of the background */}
-            <div className="lg:col-span-6 space-y-5 text-left">
-              <div className="inline-flex items-center gap-2.5">
+            {/* Left Column: Centered on mobile, left-aligned on desktop */}
+            <div className="lg:col-span-6 space-y-4 text-center lg:text-left">
+              <div className="inline-flex items-center justify-center lg:justify-start gap-2.5">
                 <span aria-hidden="true" className="h-[2px] w-6 rounded-full bg-[#B45309]" />
                 <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#B45309]">
                   Product Capabilities · 8 Core Modules
                 </span>
+                <span aria-hidden="true" className="lg:hidden h-[2px] w-6 rounded-full bg-[#B45309]" />
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1C1917] font-display leading-[1.12]">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1C1917] font-display leading-[1.12] text-balance">
                 Built for practical{' '}
                 <span className="bg-gradient-to-r from-[#7C2D12] to-[#D97706] bg-clip-text text-transparent">
                   hospitality workflows
                 </span>
               </h1>
 
-              <p className="max-w-lg text-sm sm:text-[15px] text-[#57534E] leading-relaxed">
+              <p className="mx-auto lg:mx-0 max-w-lg text-sm sm:text-[15px] text-[#57534E] leading-relaxed">
                 Every module in Aajaika is designed to keep billing counters fast, kitchen orders
                 synchronised, inventory accurate, and daily GST reporting effortless.
               </p>
 
               {/* Quick Highlight Strip */}
-              <div className="flex flex-wrap items-center gap-2 pt-1">
+              <div className="hidden sm:flex flex-wrap items-center gap-2 pt-1">
                 {quickHighlights.map((item) => (
                   <span
                     key={item}
@@ -119,7 +120,7 @@ export default function Features() {
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
             >
-              <div className="relative flex h-[280px] sm:h-[330px] w-full max-w-[520px] items-center justify-center">
+              <div className="relative flex h-[260px] sm:h-[330px] w-full max-w-[520px] items-center justify-center overflow-hidden sm:overflow-visible">
                 {features.map((feature, index) => {
                   const orbit = getOrbitStyle(index);
                   const isActive = index === activeSlide;
@@ -217,14 +218,14 @@ export default function Features() {
                 </p>
 
                 {/* 2x2 Checkmark Highlights */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 max-w-md pt-1">
+                <div className="grid grid-cols-2 gap-x-3 sm:gap-x-6 gap-y-2 max-w-md pt-1">
                   {[
                     '28 Days Free Trial',
                     'No Credit Card Required',
                     'GST Ready',
                     'Free Setup Support',
                   ].map((item) => (
-                    <div key={item} className="flex items-center gap-2.5 text-sm font-medium text-white/90">
+                    <div key={item} className="flex items-center gap-2 text-xs sm:text-sm font-medium text-white/90">
                       <span className="inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#10B981] text-white">
                         <CheckCircle2 className="h-3 w-3" />
                       </span>
@@ -234,7 +235,7 @@ export default function Features() {
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
                   <Link
                     to="/contact?enquiry=demo"
                     className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-gradient-to-r from-[#EA580C] to-[#F59E0B] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#F59E0B]/25 transition-all hover:brightness-110"
@@ -260,9 +261,9 @@ export default function Features() {
 
               {/* Right Tilted Tablet Mockup with Real Aajaika Dashboard & Floating Badges */}
               <div className="lg:col-span-5 relative flex items-center justify-center py-6">
-                <div className="relative w-full max-w-[420px] rotate-2 transition-transform duration-500 hover:rotate-0">
+                <div className="relative w-full max-w-[420px] lg:rotate-2 transition-transform duration-500 hover:rotate-0">
                   <div className="overflow-hidden rounded-[20px] border-[5px] border-[#5C2412] bg-[#FFFFFF] shadow-2xl flex">
-                    <div className="w-24 shrink-0 bg-[#2A0B03] p-3 flex flex-col justify-between text-white">
+                    <div className="w-20 sm:w-24 shrink-0 bg-[#2A0B03] p-2 sm:p-3 flex flex-col justify-between text-white">
                       <div className="space-y-2.5">
                         <div className="flex items-center gap-1.5 border-b border-white/10 pb-2">
                           <img
@@ -295,7 +296,7 @@ export default function Features() {
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-3 gap-2">
+                      <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                         <div className="rounded-lg border border-[#E7E5E4] bg-white p-2">
                           <p className="text-[8px] font-medium text-[#78716C]">Today&apos;s Sales</p>
                           <p className="text-[11px] font-extrabold text-[#B45309]">₹48,250</p>
@@ -334,12 +335,12 @@ export default function Features() {
                     </div>
                   </div>
 
-                  <div className="absolute -right-3 -top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#431407]/95 px-3 py-1.5 text-[11px] font-semibold text-white shadow-lg backdrop-blur-sm">
+                  <div className="absolute right-2 sm:-right-3 -top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#431407]/95 px-3 py-1.5 text-[11px] font-semibold text-white shadow-lg backdrop-blur-sm">
                     <QrCode className="h-3.5 w-3.5 text-[#F59E0B]" />
                     <span>QR Table Order</span>
                   </div>
 
-                  <div className="absolute -right-5 top-1/2 -translate-y-1/2 flex items-center gap-2.5 rounded-[12px] border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-[#1C1917] shadow-xl">
+                  <div className="hidden sm:flex absolute -right-5 top-1/2 -translate-y-1/2 items-center gap-2.5 rounded-[12px] border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-[#1C1917] shadow-xl">
                     <div>
                       <p className="text-xs font-extrabold text-[#059669]">+18%</p>
                       <p className="text-[10px] font-medium text-[#78716C]">Today&apos;s Sales</p>
@@ -355,7 +356,7 @@ export default function Features() {
                     </svg>
                   </div>
 
-                  <div className="absolute -left-4 -bottom-3 inline-flex items-center gap-2 rounded-[10px] border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-1.5 text-xs font-bold text-[#059669] shadow-xl">
+                  <div className="absolute left-2 sm:-left-4 -bottom-3 inline-flex items-center gap-2 rounded-[10px] border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-1.5 text-xs font-bold text-[#059669] shadow-xl">
                     <FileCheck2 className="h-4 w-4 text-[#10B981]" />
                     <span>GST Invoice Ready</span>
                   </div>

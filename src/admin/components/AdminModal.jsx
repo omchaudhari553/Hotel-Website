@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 export default function AdminModal({ title, subtitle, onClose, footer, maxWidth = 'max-w-2xl', children, onSubmit }) {
@@ -12,15 +13,15 @@ export default function AdminModal({ title, subtitle, onClose, footer, maxWidth 
 
   const Wrapper = onSubmit ? 'form' : 'div';
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 sm:p-6 backdrop-blur-xs"
+      className="admin-modal-portal fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 sm:p-6 backdrop-blur-sm"
       onClick={onClose}
     >
       <Wrapper
         onSubmit={onSubmit}
         onClick={(e) => e.stopPropagation()}
-        className={`admin-modal-pop flex max-h-[90vh] w-full ${maxWidth} flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl`}
+        className={`admin-modal-pop flex max-h-[88vh] w-full ${maxWidth} flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl`}
       >
         {/* Fixed Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-gradient-to-r from-slate-50 via-indigo-50/40 to-violet-50/40 px-6 py-4">
@@ -49,6 +50,7 @@ export default function AdminModal({ title, subtitle, onClose, footer, maxWidth 
           </div>
         )}
       </Wrapper>
-    </div>
+    </div>,
+    document.body
   );
 }

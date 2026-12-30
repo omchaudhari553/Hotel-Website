@@ -1,5 +1,5 @@
 import { Component, useEffect, useRef, useState } from 'react';
-import { Save, Eye, Monitor, Smartphone, Upload, Sparkles, Phone, MessageSquare } from 'lucide-react';
+import { Save, Eye, Monitor, Smartphone, Upload, Headphones, Phone, MessageSquare } from 'lucide-react';
 import { adminApi } from '../services/adminApi';
 import { useToast } from '../components/ToastContext';
 import { useSiteContent } from '../../context/SiteContentContext';
@@ -46,7 +46,8 @@ const DEFAULT_CONTACT = {
   workingHours: 'Monday – Saturday, 10:00 AM – 7:00 PM',
   salesEmail: 'sales@aajaika.com',
   infoEmail: 'info@aajaika.com',
-  address: 'Karvenagar, Pune, MH 411052 • Near Koliwada Hotel',
+  address: 'S.no.19/1+8b Hingne Home Colony, near Koliwada Hotel, Karvenagar, Pune, Maharashtra 411052',
+  mapQuery: 'Ajalkar Infotech India Private Limited, Hingane Home Colony, Karvenagar, Pune, Maharashtra 411052',
   responseExpectation: 'Typically within 1 business day',
 
   formTitle: 'Custom Demo & Enquiry Builder',
@@ -87,7 +88,9 @@ function ImageField({ label, value, onChange, onUpload, uploading }) {
 
 function ContactPageCmsInner() {
   const [activeSection, setActiveSection] = useState('hero');
-  const [previewMode, setPreviewMode] = useState('desktop');
+  const [previewMode, setPreviewMode] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 'mobile' : 'desktop'
+  );
   const [data, setData] = useState(DEFAULT_CONTACT);
   const [saving, setSaving] = useState(false);
   const [uploadingKey, setUploadingKey] = useState(null);
@@ -203,13 +206,14 @@ function ContactPageCmsInner() {
           onSubmit={handleSave}
           className="xl:col-span-6 rounded-2xl border border-[#E2E8F0] bg-white shadow-2xs overflow-hidden"
         >
-          <div className="flex flex-wrap gap-1.5 border-b border-[#E2E8F0] bg-[#F8FAFC] p-3">
+          <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 border-b border-[#E2E8F0] bg-[#F8FAFC] p-2.5 sm:p-3">
             {SECTIONS.map((sec) => (
               <button
                 key={sec.id}
                 type="button"
                 onClick={() => selectSection(sec.id)}
-                className={`rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                title={sec.label}
+                className={`rounded-xl px-2 sm:px-3 py-1.5 text-[10px] sm:text-xs font-bold truncate transition cursor-pointer ${
                   activeSection === sec.id
                     ? 'bg-[#4338CA] text-white shadow-xs'
                     : 'bg-white border border-[#E2E8F0] text-[#475569] hover:bg-[#EEF2FF]'
@@ -224,7 +228,7 @@ function ContactPageCmsInner() {
             {activeSection === 'hero' && (
               <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-2xs space-y-3.5">
                 <div className="flex items-center gap-2 border-b border-[#E2E8F0] pb-2">
-                  <Sparkles className="h-4 w-4 text-[#6366F1]" />
+                  <Headphones className="h-4 w-4 text-[#6366F1]" />
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#4338CA]">Contact Hero</span>
                 </div>
                 <div>
@@ -297,6 +301,15 @@ function ContactPageCmsInner() {
                   <input value={data.address || ''} onChange={(e) => update('address', e.target.value)} className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-sm" />
                 </div>
                 <div>
+                  <label className="block font-bold uppercase text-[#64748B] mb-1">Google Maps Pin / Search Query</label>
+                  <input
+                    value={data.mapQuery || ''}
+                    onChange={(e) => update('mapQuery', e.target.value)}
+                    placeholder="Ajalkar Infotech India Private Limited, Hingane Home Colony, Karvenagar, Pune, Maharashtra 411052"
+                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
                   <label className="block font-bold uppercase text-[#64748B] mb-1">Response Expectation</label>
                   <input value={data.responseExpectation || ''} onChange={(e) => update('responseExpectation', e.target.value)} className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-sm" />
                 </div>
@@ -329,7 +342,7 @@ function ContactPageCmsInner() {
         </form>
 
         {/* RIGHT: Live Preview */}
-        <div className="xl:col-span-6 sticky top-20 rounded-2xl border border-[#E7E5E4] bg-white shadow-sm overflow-hidden">
+        <div className="xl:col-span-6 xl:sticky xl:top-20 rounded-2xl border border-[#E7E5E4] bg-white shadow-sm overflow-hidden">
           <div className="flex items-center justify-between border-b border-[#E7E5E4] bg-[#FFFBF5] px-4 py-2.5">
             <div className="flex items-center gap-2 text-xs font-bold text-[#7C2D12]">
               <Eye className="h-4 w-4 text-[#B45309]" />

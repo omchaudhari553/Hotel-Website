@@ -205,27 +205,68 @@ public class WebsiteContentSeeder implements CommandLineRunner {
     }
 
     private void seedDemoChapters() throws Exception {
-        if (demoRepo.count() > 0) return;
+        if (demoRepo.count() >= 5) return;
 
-        saveChapter("dashboard", "1. Hotel Overview", "01:15",
-                "Get an immediate overview of Today's Sales, Today's Orders, Available vs. Occupied Tables, and Bill Requests.",
-                "Aajaika Hotel Overview — Today at a Glance", "/images/workspace/workspace-overview.jpg",
-                List.of(Map.of("label", "Today's Orders", "value", "24"),
-                        Map.of("label", "Available Tables", "value", "5 / 21"),
-                        Map.of("label", "Occupied Tables", "value", "16 / 21")),
-                List.of(Map.of("id", "TBL-02", "detail", "Table 02 · Bill Request", "status", "Unpaid", "amount", "₹189"),
-                        Map.of("id", "TBL-22", "detail", "Table 22 · Bill Request", "status", "Unpaid", "amount", "₹189")),
-                1);
+        if (demoRepo.count() == 0) {
+            saveChapter("dashboard", "1. Hotel Overview", "01:15",
+                    "Get an immediate overview of Today's Sales, Today's Orders, Available vs. Occupied Tables, and Bill Requests.",
+                    "Aajaika Hotel Overview — Today at a Glance", "/images/workspace/workspace-overview.jpg",
+                    List.of(Map.of("label", "Today's Orders", "value", "24"),
+                            Map.of("label", "Available Tables", "value", "5 / 21"),
+                            Map.of("label", "Occupied Tables", "value", "16 / 21")),
+                    List.of(Map.of("id", "TBL-02", "detail", "Table 02 · Bill Request", "status", "Unpaid", "amount", "₹189"),
+                            Map.of("id", "TBL-22", "detail", "Table 22 · Bill Request", "status", "Unpaid", "amount", "₹189")),
+                    1);
 
-        saveChapter("billing", "2. KOT & Billing / Invoices", "01:40",
-                "Send KOTs to the kitchen, calculate GST automatically, generate UPI QR, and print thermal invoices.",
-                "Billing / Invoices — Invoice #INV-2051", "/images/workspace/workspace-kot-billing.jpg",
-                List.of(Map.of("label", "Subtotal", "value", "₹1,820"),
-                        Map.of("label", "Tax (GST)", "value", "₹91"),
-                        Map.of("label", "Payable", "value", "₹1,911")),
-                List.of(Map.of("id", "KOT-01", "detail", "Paneer Tikka Platter × 2", "status", "Kitchen Sent", "amount", "₹760"),
-                        Map.of("id", "KOT-02", "detail", "Garlic Naan × 4", "status", "Served", "amount", "₹280")),
-                2);
+            saveChapter("billing", "2. KOT & Billing / Invoices", "01:40",
+                    "Send KOTs to the kitchen, calculate GST automatically, generate UPI QR, and print thermal invoices.",
+                    "Billing / Invoices — Invoice #INV-2051", "/images/workspace/workspace-kot-billing.jpg",
+                    List.of(Map.of("label", "Subtotal", "value", "₹1,820"),
+                            Map.of("label", "Tax (GST)", "value", "₹91"),
+                            Map.of("label", "Payable", "value", "₹1,911")),
+                    List.of(Map.of("id", "KOT-01", "detail", "Paneer Tikka Platter × 2", "status", "Kitchen Sent", "amount", "₹760"),
+                            Map.of("id", "KOT-02", "detail", "Garlic Naan × 4", "status", "Served", "amount", "₹280")),
+                    2);
+        }
+
+        if (demoRepo.findBySlug("inventory").isEmpty()) {
+            saveChapter("inventory", "3. Purchase & Menu Items", "01:25",
+                    "Manage menu items, vendor purchases, and raw material stock levels from one place.",
+                    "Purchase & Menu — Stock & Catalogue", "/images/features/purchase-stock.png",
+                    List.of(Map.of("label", "Menu Items", "value", "148"),
+                            Map.of("label", "In Stock", "value", "142"),
+                            Map.of("label", "Low Stock", "value", "6")),
+                    List.of(Map.of("id", "SKU-104", "detail", "Basmati Rice (25 kg)", "status", "Healthy", "amount", "18 bags"),
+                            Map.of("id", "SKU-219", "detail", "Paneer Fresh Block", "status", "Low Stock", "amount", "4 kg"),
+                            Map.of("id", "SKU-308", "detail", "Cooking Oil (15 L)", "status", "Healthy", "amount", "12 tins")),
+                    3);
+        }
+
+        if (demoRepo.findBySlug("customers").isEmpty()) {
+            saveChapter("customers", "4. Tables & Guest Directory", "01:05",
+                    "Coordinate dining floor tables, QR orders, and guest directory records smoothly.",
+                    "Tables & Guest Directory — Active Floor", "/images/workspace/workspace-tables-rooms.jpg",
+                    List.of(Map.of("label", "Total Tables", "value", "21"),
+                            Map.of("label", "Occupied", "value", "16"),
+                            Map.of("label", "Orders Today", "value", "124")),
+                    List.of(Map.of("id", "TBL-09", "detail", "Aarav Mehta · Table 09", "status", "Occupied", "amount", "₹1,450"),
+                            Map.of("id", "TBL-12", "detail", "Meridian Travels · Corporate", "status", "Corporate", "amount", "₹3,200"),
+                            Map.of("id", "TBL-15", "detail", "Priya Kulkarni · Regular", "status", "Dine-In", "amount", "₹860")),
+                    4);
+        }
+
+        if (demoRepo.findBySlug("reports").isEmpty()) {
+            saveChapter("reports", "5. Payments & GST Reports", "01:20",
+                    "Reconcile Cash, UPI, and Card collections and export GST reports for accounting.",
+                    "Payments & Reports — Daily Summary", "/images/workspace/workspace-payments-reports.jpg",
+                    List.of(Map.of("label", "Cash", "value", "₹18,400"),
+                            Map.of("label", "UPI / Card", "value", "₹42,150"),
+                            Map.of("label", "Thermal Printer", "value", "Ready")),
+                    List.of(Map.of("id", "RPT-DAY", "detail", "Daily Sales Summary", "status", "Generated", "amount", "₹60,550"),
+                            Map.of("id", "RPT-GST", "detail", "GST Tax Breakdown", "status", "Ready", "amount", "₹3,027"),
+                            Map.of("id", "PRT-080", "detail", "80mm Thermal Receipt Test", "status", "Online", "amount", "COM3")),
+                    5);
+        }
     }
 
     private void saveChapter(String slug, String title, String duration, String summary, String screenTitle,

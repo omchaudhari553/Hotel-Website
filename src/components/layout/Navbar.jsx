@@ -39,19 +39,32 @@ export default function Navbar() {
         {/* Brand */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 text-white focus-visible:outline-none"
+          className="group flex items-center gap-3 text-white focus-visible:outline-none"
           aria-label="Aajaika Home"
         >
-          <img
-            src={logoUrl}
-            alt={`${brandName} Logo`}
-            className="h-9 w-9 shrink-0 object-contain drop-shadow-sm"
-          />
+          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl p-[2px] transition-transform duration-300 group-hover:scale-105">
+            <span
+              aria-hidden="true"
+              className="aajaika-logo-ring pointer-events-none absolute inset-0 rounded-xl opacity-90"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-xl bg-[#F59E0B]/30 blur-md animate-pulse"
+            />
+            <div className="relative flex h-full w-full items-center justify-center rounded-[10px] bg-[#2B0C04] p-1.5">
+              <img
+                src={logoUrl}
+                alt={`${brandName} Logo`}
+                className="aajaika-logo-float relative h-full w-full object-contain drop-shadow-[0_2px_10px_rgba(245,158,11,0.55)]"
+              />
+            </div>
+          </div>
           <div className="flex flex-col leading-none">
-            <span className="text-lg font-extrabold tracking-tight font-display text-white">
+            <span className="aajaika-logo-text text-lg font-extrabold tracking-tight font-display">
               {brandName}
             </span>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#F59E0B]">
+            <span className="mt-0.5 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#F59E0B] transition-colors group-hover:text-[#FDE68A]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B] animate-ping" />
               Hotel &amp; Restro Suite
             </span>
           </div>

@@ -25,14 +25,19 @@
 }
 
 @layer base {
-  html {
+  html, body {
     background-color: var(--hotel-bg);
     color: var(--hotel-body);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  img, video {
+    max-width: 100%;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -74,6 +79,67 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #B45309;
+}
+
+@keyframes aajaikaLogoFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.07) rotate(2deg);
+  }
+}
+
+@keyframes aajaikaRingSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aajaikaTextShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.aajaika-logo-float {
+  animation: aajaikaLogoFloat 2.8s ease-in-out infinite;
+}
+
+.aajaika-logo-ring {
+  background: conic-gradient(from 0deg, transparent 0%, rgba(245, 158, 11, 0.9) 25%, #FDE68A 45%, transparent 65%, transparent 100%);
+  animation: aajaikaRingSpin 3.5s linear infinite;
+}
+
+.aajaika-logo-text {
+  background: linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 30%, #F59E0B 48%, #FDE68A 55%, #FFFFFF 70%, #FFFFFF 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aajaikaTextShimmer 3.2s linear infinite;
+}
+
+@keyframes aajaikaProgressFill {
+  0% {
+    width: 0%;
+  }
+  70% {
+    width: 85%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.aajaika-progress-bar {
+  animation: aajaikaProgressFill 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* ==========================================================================
@@ -144,8 +210,8 @@
 .admin-shell main .grid > *:nth-child(7) { animation-delay: 230ms; }
 .admin-shell main .grid > *:nth-child(8) { animation-delay: 265ms; }
 
-/* Executive Page Header Banner polish */
-.admin-shell main > div > div:first-child.rounded-2xl {
+/* Executive Page Header Banner polish across ALL admin pages */
+.admin-shell .admin-page-enter > div > div:first-child.rounded-2xl {
   background-image: linear-gradient(125deg, #FFFFFF 0%, #EEF2FF 55%, #F5F3FF 100%) !important;
   border-color: rgba(165, 180, 252, 0.55) !important;
   box-shadow:
@@ -304,8 +370,73 @@
 
 .admin-shell input:focus,
 .admin-shell select:focus,
-.admin-shell textarea:focus {
+.admin-shell textarea:focus,
+.admin-modal-portal input:focus,
+.admin-modal-portal select:focus,
+.admin-modal-portal textarea:focus {
   border-color: #6366F1 !important;
   box-shadow: 0 0 0 3.5px rgba(99, 102, 241, 0.16) !important;
   outline: none !important;
+}
+
+.admin-modal-portal button {
+  transition:
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.28s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.admin-modal-portal button[type="submit"],
+.admin-modal-portal button[class*="bg-[#4338CA]"],
+.admin-modal-portal button[class*="from-[#4338CA]"],
+.admin-modal-portal button[class*="from-[#6366F1]"] {
+  background-image: linear-gradient(135deg, #2563EB 0%, #4F46E5 50%, #7C3AED 100%) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 18px -3px rgba(59, 130, 246, 0.42);
+}
+
+.admin-modal-portal button[type="submit"]:not(:disabled):hover,
+.admin-modal-portal button[class*="bg-[#4338CA]"]:not(:disabled):hover,
+.admin-modal-portal button[class*="from-[#4338CA]"]:not(:disabled):hover,
+.admin-modal-portal button[class*="from-[#6366F1]"]:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -4px rgba(79, 70, 229, 0.5);
+}
+
+/* ==========================================================================
+   MOBILE & TOUCH CARD / IMAGE INTERACTION ANIMATIONS
+   Mirrors desktop :hover lift, shadow & image zoom on tap (:active) for touchscreens
+   ========================================================================== */
+.group,
+main a[class*="rounded-"],
+main div[class*="hover:-translate-y"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.group:active {
+  transform: translateY(-3px) scale(0.99);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease;
+}
+
+.group:active img[class*="group-hover:scale"] {
+  transform: scale(1.06);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .admin-shell main .grid > .rounded-2xl:active,
+  main div[class*="hover:-translate-y"]:active,
+  main a[class*="hover:-translate-y"]:active {
+    transform: translateY(-4px) scale(0.99) !important;
+    box-shadow: 0 16px 30px -10px rgba(124, 45, 18, 0.22) !important;
+    border-color: #FDBA74 !important;
+  }
+
+  .admin-shell main .grid > .rounded-2xl:active {
+    box-shadow: 0 18px 34px -10px rgba(79, 70, 229, 0.24) !important;
+    border-color: #818CF8 !important;
+  }
 }

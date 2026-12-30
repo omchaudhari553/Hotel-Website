@@ -49,7 +49,7 @@ export default function UsersAndLogs() {
       {/* Header Banner */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#C7D2FE] bg-gradient-to-r from-[#EEF2FF] to-[#F8FAFC] p-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#4338CA] to-[#6366F1] text-white shadow-sm">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#4338CA] to-[#6366F1] text-white shadow-sm">
             <Users className="h-5 w-5" />
           </div>
           <div>
@@ -121,7 +121,7 @@ export default function UsersAndLogs() {
                     type="button"
                     onClick={() => handleToggle(u.id)}
                     title={u.active ? 'Disable user' : 'Enable user'}
-                    className="rounded-xl border border-[#E2E8F0] bg-white p-2 text-[#475569] hover:bg-[#EEF2FF] hover:text-[#4338CA] transition cursor-pointer"
+                    className="rounded-xl border border-[#E2E8F0] bg-white p-2 text-[#475569] hover:border-transparent hover:bg-gradient-to-br hover:from-[#4F46E5] hover:to-[#7C3AED] hover:text-white hover:shadow-md hover:shadow-indigo-500/25 transition-all duration-200 cursor-pointer"
                   >
                     <Power className="h-3.5 w-3.5" />
                   </button>
@@ -129,7 +129,7 @@ export default function UsersAndLogs() {
                     type="button"
                     onClick={() => handleDelete(u.id)}
                     title="Delete user"
-                    className="rounded-xl border border-red-100 bg-red-50/70 p-2 text-[#DC2626] hover:bg-red-100 transition cursor-pointer"
+                    className="rounded-xl border border-red-200 bg-red-50 p-2 text-red-600 hover:border-transparent hover:bg-gradient-to-br hover:from-[#F43F5E] hover:to-[#E11D48] hover:text-white hover:shadow-md hover:shadow-rose-500/30 transition-all duration-200 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

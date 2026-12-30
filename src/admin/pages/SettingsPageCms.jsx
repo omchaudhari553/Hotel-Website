@@ -9,7 +9,7 @@ import {
   AlertTriangle,
   CheckCircle2,
   MessageCircle,
-  Sparkles,
+  Palette,
 } from 'lucide-react';
 import { adminApi } from '../services/adminApi';
 import { useToast } from '../components/ToastContext';
@@ -24,6 +24,7 @@ const DEFAULT_SETTINGS = {
   supportEmail: 'support@aajaika.com',
   salesEmail: 'sales@aajaika.com',
   whatsappNumber: '+91 86258 19177',
+  instagramUrl: 'https://www.instagram.com/',
   supportHours: 'Monday – Saturday, 10:00 AM – 7:00 PM',
 
   seoTitle: 'Aajaika — Hotel & Restaurant Management Software',
@@ -109,7 +110,7 @@ export default function SettingsPageCms() {
       {/* Top Banner */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#C7D2FE] bg-gradient-to-r from-[#EEF2FF] to-[#F8FAFC] p-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#4338CA] to-[#6366F1] text-white shadow-sm">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#4338CA] to-[#6366F1] text-white shadow-sm">
             <Settings className="h-5 w-5" />
           </div>
           <div>
@@ -135,7 +136,7 @@ export default function SettingsPageCms() {
           {/* 1. Brand Identity */}
           <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-2xs space-y-4">
             <div className="flex items-center gap-2 border-b border-[#E2E8F0] pb-2.5">
-              <Sparkles className="h-4 w-4 text-[#6366F1]" />
+              <Palette className="h-4 w-4 text-[#6366F1]" />
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#4338CA]">
                 Brand Identity &amp; Logo
               </h3>
@@ -287,10 +288,11 @@ export default function SettingsPageCms() {
                 />
               </div>
               <div>
-                <label className="block font-bold uppercase text-[#64748B] mb-1">Footer Status Badge</label>
+                <label className="block font-bold uppercase text-[#64748B] mb-1">Instagram Profile URL</label>
                 <input
-                  value={data.footerBadge}
-                  onChange={(e) => update('footerBadge', e.target.value)}
+                  value={data.instagramUrl || ''}
+                  onChange={(e) => update('instagramUrl', e.target.value)}
+                  placeholder="https://www.instagram.com/..."
                   className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#6366F1] focus:bg-white focus:outline-none"
                 />
               </div>
@@ -299,7 +301,7 @@ export default function SettingsPageCms() {
         </div>
 
         {/* Right Column: Maintenance + Live Brand Preview */}
-        <div className="xl:col-span-5 space-y-5 sticky top-20">
+        <div className="xl:col-span-5 space-y-5 xl:sticky xl:top-20">
           {/* Maintenance Mode Card */}
           <div className={`rounded-2xl border p-5 shadow-2xs space-y-3 transition ${
             data.maintenanceMode
@@ -363,30 +365,31 @@ export default function SettingsPageCms() {
               </div>
 
               {/* Footer Brand Preview */}
-              <div className="rounded-xl bg-gradient-to-br from-[#2B0C04] to-[#1E1B4B] p-5 text-white space-y-3 shadow-md">
+              <div className="rounded-xl bg-gradient-to-b from-[#431407] to-[#2B0C04] p-5 text-white space-y-3 shadow-md">
                 <div className="flex items-center gap-2.5">
                   {data.logoUrl && (
                     <img src={data.logoUrl} alt={data.brandName} className="h-8 w-8 object-contain" />
                   )}
                   <div>
                     <p className="text-sm font-extrabold">{data.brandName}</p>
-                    <p className="text-[10px] text-[#DDD6FE]">{data.brandTagline}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#F59E0B]">Hotel &amp; Restro Suite</p>
                   </div>
                 </div>
                 <p className="text-[11px] text-white/75 leading-relaxed">{data.footerAbout}</p>
-                <div className="flex flex-wrap gap-2 pt-1">
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 text-[10px]">
-                    <Mail className="h-3 w-3 text-[#8B5CF6]" /> {data.supportEmail}
+                <div className="flex items-center gap-2.5 pt-1">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366] text-white">
+                    <MessageCircle className="h-4 w-4" />
                   </span>
-                  {data.whatsappNumber && (
-                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#10B981]/30 bg-[#10B981]/15 px-2.5 py-1 text-[10px] text-[#A7F3D0]">
-                      <MessageCircle className="h-3 w-3 text-[#10B981]" /> WhatsApp
-                    </span>
-                  )}
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2563EB] text-white">
+                    <Mail className="h-4 w-4" />
+                  </span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white text-[10px] font-bold">
+                    IG
+                  </span>
                 </div>
-                <div className="border-t border-white/10 pt-2.5 flex items-center justify-between text-[10px] text-white/65">
+                <div className="border-t border-white/10 pt-2.5 flex flex-wrap items-center justify-between gap-2 text-[10px] text-white/65">
                   <span>{data.footerCopyright}</span>
-                  <span className="rounded-full bg-white/10 px-2 py-0.5 text-white/85">{data.footerBadge}</span>
+                  <span>Privacy Policy | Terms and Conditions</span>
                 </div>
               </div>
             </div>

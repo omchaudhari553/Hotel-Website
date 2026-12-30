@@ -83,7 +83,7 @@ export default function EnquiriesManager() {
       {/* Header Banner */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#C7D2FE] bg-gradient-to-r from-[#EEF2FF] to-[#F8FAFC] p-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#4338CA] to-[#6366F1] text-white shadow-sm">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#4338CA] to-[#6366F1] text-white shadow-sm">
             <MessageSquare className="h-5 w-5" />
           </div>
           <div>
@@ -133,7 +133,7 @@ export default function EnquiriesManager() {
 
       {/* Enquiries Table */}
       <div className="overflow-x-auto rounded-2xl border border-[#E2E8F0] bg-white shadow-sm">
-        <table className="w-full text-left text-xs">
+        <table className="w-full min-w-[760px] text-left text-xs">
           <thead className="border-b border-[#E2E8F0] bg-gradient-to-r from-[#EEF2FF] to-[#F8FAFC] text-[11px] font-extrabold uppercase tracking-wider text-[#4338CA]">
             <tr>
               <th className="px-5 py-3.5">Reference</th>
@@ -165,8 +165,8 @@ export default function EnquiriesManager() {
 
                 return (
                   <tr key={item.id} className="transition-colors hover:bg-[#F8FAFC]">
-                    <td className="px-5 py-4">
-                      <span className="inline-block rounded-lg border border-[#C7D2FE] bg-[#EEF2FF] px-2.5 py-1 font-mono text-[11px] font-bold text-[#4338CA]">
+                    <td className="px-5 py-4 whitespace-nowrap">
+                      <span className="inline-flex items-center whitespace-nowrap rounded-lg border border-[#C7D2FE] bg-[#EEF2FF] px-2.5 py-1 font-mono text-[11px] font-bold text-[#4338CA]">
                         {item.referenceId}
                       </span>
                     </td>
@@ -197,17 +197,17 @@ export default function EnquiriesManager() {
                       </p>
                       <p className="text-[11px] text-[#64748B] mt-0.5">{item.businessType}</p>
                     </td>
-                    <td className="px-5 py-4">
-                      <span className="rounded-lg bg-[#E0E7FF] px-2.5 py-1 text-[11px] font-semibold text-[#475569]">
+                    <td className="px-5 py-4 whitespace-nowrap">
+                      <span className="inline-flex items-center whitespace-nowrap rounded-lg bg-[#E0E7FF] px-2.5 py-1 text-[11px] font-semibold text-[#475569]">
                         {item.enquiryType}
                       </span>
                     </td>
-                    <td className="px-5 py-4">
-                      <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide ${badgeClass}`}>
+                    <td className="px-5 py-4 whitespace-nowrap">
+                      <span className={`inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide ${badgeClass}`}>
                         {item.status}
                       </span>
                     </td>
-                    <td className="px-5 py-4 text-[#64748B]">
+                    <td className="px-5 py-4 text-[#64748B] whitespace-nowrap">
                       <span className="inline-flex items-center gap-1">
                         <Calendar className="h-3.5 w-3.5 text-[#94A3B8]" />
                         {item.createdAt ? new Date(item.createdAt).toLocaleDateString() : ''}

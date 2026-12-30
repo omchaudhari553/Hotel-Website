@@ -19,6 +19,7 @@ import {
   Info,
   Phone,
   Scale,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { clearAdminSession, getStoredAdminUser } from '../services/adminApi';
 
@@ -102,10 +103,9 @@ export default function AdminLayout() {
                     end={item.end}
                     onClick={() => setSidebarOpen(false)}
                     className={({ isActive }) =>
-                      `group relative flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all duration-200 ${
-                        isActive
-                          ? 'bg-gradient-to-r from-[#4F46E5] via-[#6366F1] to-[#7C3AED] text-white shadow-lg shadow-indigo-600/30 ring-1 ring-white/15'
-                          : 'text-slate-300/90 hover:bg-white/8 hover:text-white hover:translate-x-1'
+                      `group relative flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all duration-200 ${isActive
+                        ? 'bg-gradient-to-r from-[#4F46E5] via-[#6366F1] to-[#7C3AED] text-white shadow-lg shadow-indigo-600/30 ring-1 ring-white/15'
+                        : 'text-slate-300/90 hover:bg-white/8 hover:text-white hover:translate-x-1'
                       }`
                     }
                   >
@@ -178,7 +178,7 @@ export default function AdminLayout() {
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200/80 bg-white/85 px-4 sm:px-6 py-3 backdrop-blur-xl shadow-2xs">
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-indigo-100/90 bg-gradient-to-r from-white/95 via-indigo-50/40 to-white/95 px-4 sm:px-6 py-3 backdrop-blur-2xl shadow-xs">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -187,11 +187,20 @@ export default function AdminLayout() {
             >
               <Menu className="h-5 w-5" />
             </button>
+            <div className="hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] via-[#4F46E5] to-[#7C3AED] text-white shadow-md shadow-indigo-500/25 ring-1 ring-indigo-300/40">
+              <SlidersHorizontal className="h-4 w-4" />
+            </div>
             <div>
-              <h1 className="text-sm font-extrabold text-slate-900">
-                Aajaika Website Control Center
-              </h1>
-              <p className="text-[11px] text-slate-500">
+              <div className="flex items-center gap-2">
+                <h1 className="text-sm sm:text-[15px] font-extrabold tracking-tight bg-gradient-to-r from-[#0F172A] via-[#312E81] to-[#4F46E5] bg-clip-text text-transparent">
+                  Aajaika Website Control Center
+                </h1>
+                <span className="hidden md:inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  Live
+                </span>
+              </div>
+              <p className="text-[11px] font-medium text-slate-500">
                 Manage live content, pricing, releases, enquiries, and admin access
               </p>
             </div>

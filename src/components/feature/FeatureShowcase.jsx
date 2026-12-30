@@ -107,6 +107,40 @@ const restoStages = [
     imageAlt: 'Hotel overview and live dashboard isometric illustration',
     imageSide: 'right',
   },
+  {
+    id: 'purchase-stock',
+    anchor: 'resto-stage-7',
+    stageLabel: 'STAGE 7 — PURCHASE & INVENTORY',
+    badge: '07 / STOCK CONTROL',
+    title: 'Purchase & Inventory • Smart Stock & Supplier Tracking',
+    description:
+      'Record vendor purchase bills, monitor raw material stock levels, and receive low-stock alerts automatically so your kitchen never runs short during peak dining hours.',
+    highlights: [
+      'Supplier purchase entry with item-wise GST and invoice history',
+      'Real-time ingredient & stock consumption tracking across outlets',
+      'Low-stock alerts and wastage control for better kitchen margins',
+    ],
+    image: '/images/features/purchase-stock.png?v=4',
+    imageAlt: 'Purchase and inventory stock management isometric illustration',
+    imageSide: 'left',
+  },
+  {
+    id: 'staff-rooms-reports',
+    anchor: 'resto-stage-8',
+    stageLabel: 'STAGE 8 — STAFF, ROOMS & ANALYTICS',
+    badge: '08 / ANALYTICS & STAFF',
+    title: 'Staff & Analytics • Role Control & Profit Insights',
+    description:
+      'Manage cashier, captain, and manager permissions with role-based access while reviewing item-wise sales, shift closures, and hotel room & dining revenue reports.',
+    highlights: [
+      'Role-based staff permissions for billing, discounts, and voids',
+      'Shift-wise cash & UPI tally with automated day-end closing summary',
+      'Exportable GST, item-wise, and branch performance analytics',
+    ],
+    image: '/images/features/staff-rooms-reports.png?v=4',
+    imageAlt: 'Staff, rooms, and analytics isometric illustration',
+    imageSide: 'right',
+  },
 ];
 
 function ContinuousOrangeFlow({ containerRef, nodeRefs }) {
@@ -295,7 +329,7 @@ export default function FeatureShowcase() {
   };
 
   const scrollToFirstStage = () => {
-    const el = document.getElementById('resto-stage-1');
+    const el = document.getElementById('table-management');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
@@ -306,8 +340,10 @@ export default function FeatureShowcase() {
       ref={containerRef}
       className="relative mx-auto max-w-5xl rounded-[28px] bg-gradient-to-b from-[#FFFBF5] via-[#FFF7ED]/55 to-[#FFFBF5] px-4 pt-2 pb-12 sm:px-8 sm:pt-4 sm:pb-16 space-y-10 lg:space-y-12"
     >
-      {/* Single Continuous Animated Orange Ribbon passing dead-center through every image */}
-      <ContinuousOrangeFlow containerRef={containerRef} nodeRefs={nodeRefs} />
+      {/* Single Continuous Animated Orange Ribbon passing dead-center through every image on desktop */}
+      <div className="hidden lg:block pointer-events-none absolute inset-0 !mt-0">
+        <ContinuousOrangeFlow containerRef={containerRef} nodeRefs={nodeRefs} />
+      </div>
       {/* Top Flow Intro Row matching the reference Resto-Flow header */}
       <motion.section
         initial={{ opacity: 0, y: 20 }}
@@ -352,7 +388,7 @@ export default function FeatureShowcase() {
             animate={{ y: [0, -5, 0] }}
             transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
             whileHover={{ scale: 1.02 }}
-            className="w-full max-w-[440px]"
+            className="w-full max-w-[290px] sm:max-w-[440px]"
           >
             <img
               src="/images/features/staff-rooms-reports.png?v=4"
@@ -364,32 +400,31 @@ export default function FeatureShowcase() {
       </motion.section>
 
       {/* 6 Continuous Zig-Zag Stages */}
-      <div className="space-y-10 lg:space-y-12">
+      <div className="space-y-4 lg:space-y-12">
         {stages.map((stage, stageIdx) => {
           const imageOnLeft = stage.imageSide === 'left';
 
           return (
-            <div key={stage.id} id={stage.anchor} className="scroll-mt-24">
+            <div key={stage.id} id={stage.id} className="scroll-mt-24">
               <motion.section
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, ease: 'easeOut' }}
-                className="relative z-10 grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10"
+                className="relative z-10 grid grid-cols-1 items-center gap-3.5 rounded-2xl border border-[#E7E5E4]/90 bg-white/90 p-4 sm:p-5 shadow-xs lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:grid-cols-12 lg:gap-10"
               >
                 {/* Floating Transparent Isometric Illustration */}
                 <div
-                  className={`flex justify-center ${
-                    imageOnLeft
-                      ? 'lg:col-span-6 lg:order-1'
-                      : 'lg:col-span-6 lg:col-start-7 lg:order-2'
-                  }`}
+                  className={`flex justify-center rounded-xl border border-[#FED7AA]/50 bg-[#FFF7ED]/65 py-4 px-3 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 ${imageOnLeft
+                    ? 'lg:col-span-6 lg:order-1'
+                    : 'lg:col-span-6 lg:col-start-7 lg:order-2'
+                    }`}
                 >
                   <motion.div
                     ref={setNodeRef(stageIdx + 1)}
                     whileHover={{ y: -6, scale: 1.02 }}
                     transition={{ type: 'spring', stiffness: 240, damping: 20 }}
-                    className="w-full max-w-[390px]"
+                    className="w-full max-w-[220px] sm:max-w-[270px] lg:max-w-[390px]"
                   >
                     <img
                       src={stage.image}
@@ -402,11 +437,10 @@ export default function FeatureShowcase() {
 
                 {/* Stage Copy shifted clear of center flow */}
                 <div
-                  className={`relative z-10 space-y-2.5 ${
-                    imageOnLeft
-                      ? 'lg:col-span-5 lg:col-start-8 lg:order-2 lg:pl-14'
-                      : 'lg:col-span-5 lg:order-1 lg:pr-14'
-                  }`}
+                  className={`relative z-10 space-y-1.5 sm:space-y-2.5 ${imageOnLeft
+                    ? 'lg:col-span-5 lg:col-start-8 lg:order-2 lg:pl-14'
+                    : 'lg:col-span-5 lg:order-1 lg:pr-14'
+                    }`}
                 >
                   <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#78716C]">
                     {stage.stageLabel}
@@ -418,11 +452,11 @@ export default function FeatureShowcase() {
                     </span>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1C1917] font-display pt-0.5">
+                  <h3 className="text-base sm:text-xl lg:text-2xl font-extrabold tracking-tight text-[#1C1917] font-display pt-0.5">
                     {stage.title}
                   </h3>
 
-                  <p className="max-w-lg text-sm text-[#57534E] leading-relaxed">
+                  <p className="max-w-lg text-xs sm:text-sm text-[#57534E] leading-relaxed">
                     {stage.description}
                   </p>
 
@@ -457,28 +491,28 @@ export default function FeatureShowcase() {
       >
         <div className="h-1 w-full bg-gradient-to-r from-[#7C2D12] via-[#F59E0B] to-[#EA580C]" />
         <div className="p-6 sm:p-7">
-        <h3 className="text-lg sm:text-xl font-bold text-[#1C1917] font-display">
-          Ready to test-drive Aajaika in your restaurant?
-        </h3>
+          <h3 className="text-lg sm:text-xl font-bold text-[#1C1917] font-display">
+            Ready to test-drive Aajaika in your restaurant?
+          </h3>
 
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            to="/demo"
-            className="inline-flex items-center justify-center rounded-[10px] bg-gradient-to-r from-[#F97316] to-[#EA580C] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm transition-transform hover:-translate-y-0.5"
-          >
-            Take Interactive Sandbox Tour
-          </Link>
-          <Link
-            to="/demo"
-            className="inline-flex items-center justify-center rounded-[10px] border border-[#E7E5E4] bg-[#FFFFFF] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#1C1917] transition-colors hover:border-[#F97316] hover:text-[#EA580C]"
-          >
-            Watch 2-Min Walkthrough Video
-          </Link>
-        </div>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              to="/demo"
+              className="inline-flex items-center justify-center rounded-[10px] bg-gradient-to-r from-[#F97316] to-[#EA580C] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm transition-transform hover:-translate-y-0.5"
+            >
+              Take Interactive Sandbox Tour
+            </Link>
+            <Link
+              to="/demo"
+              className="inline-flex items-center justify-center rounded-[10px] border border-[#E7E5E4] bg-[#FFFFFF] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#1C1917] transition-colors hover:border-[#F97316] hover:text-[#EA580C]"
+            >
+              Watch 2-Min Walkthrough Video
+            </Link>
+          </div>
 
-        <p className="mt-3 text-[11px] font-medium text-[#78716C]">
-          Free 14-day trial • No setup fee • Live 24/7 support
-        </p>
+          <p className="mt-3 text-[11px] font-medium text-[#78716C]">
+            Free 14-day trial • No setup fee • Live 24/7 support
+          </p>
         </div>
       </motion.div>
     </div>

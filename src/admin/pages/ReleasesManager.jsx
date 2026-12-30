@@ -111,7 +111,7 @@ export default function ReleasesManager() {
       {/* Header Banner */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#C7D2FE] bg-gradient-to-r from-[#EEF2FF] to-[#F8FAFC] p-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#4338CA] to-[#6366F1] text-white shadow-sm">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#4338CA] to-[#6366F1] text-white shadow-sm">
             <DownloadCloud className="h-5 w-5" />
           </div>
           <div>
@@ -130,11 +130,11 @@ export default function ReleasesManager() {
         </button>
       </div>
 
-      <div className="space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
         {items.map((r) => (
           <div
             key={r.id}
-            className={`group relative overflow-hidden rounded-2xl border bg-white p-5 sm:p-6 transition-all duration-200 hover:shadow-md ${
+            className={`group relative flex flex-col justify-between gap-4 overflow-hidden rounded-2xl border bg-white p-5 transition-all duration-200 hover:shadow-md ${
               r.latest ? 'border-[#A5B4FC] shadow-sm' : 'border-[#E2E8F0] shadow-2xs'
             }`}
           >
@@ -146,13 +146,13 @@ export default function ReleasesManager() {
               }`}
             />
 
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pt-1">
-              <div className="space-y-3 flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-2.5">
+            <div className="space-y-3.5 pt-1">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start gap-3 min-w-0">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C7D2FE] bg-[#EEF2FF] text-[#4338CA]">
                     <Monitor className="h-5 w-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-base font-extrabold text-[#0F172A]">
                         {r.productName} v{r.version}
@@ -166,7 +166,7 @@ export default function ReleasesManager() {
                         </span>
                       )}
                     </div>
-                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#64748B] mt-1">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#64748B] mt-1.5">
                       <span className="inline-flex items-center gap-1 font-mono font-semibold text-[#475569]">
                         {r.installerFileName}
                       </span>
@@ -190,32 +190,32 @@ export default function ReleasesManager() {
                   </div>
                 </div>
 
-                {r.releaseNotes && (
-                  <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-xs text-[#475569] whitespace-pre-line leading-relaxed">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#6366F1] mb-1">
-                      Release Notes
-                    </p>
-                    {r.releaseNotes}
-                  </div>
-                )}
+                <div className="flex shrink-0 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => openEdit(r)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-1.5 text-xs font-bold text-[#4338CA] hover:bg-[#E0E7FF] transition cursor-pointer"
+                  >
+                    <Pencil className="h-3.5 w-3.5" /> Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(r.id, r.version)}
+                    className="rounded-xl border border-red-100 bg-red-50/70 p-1.5 text-red-600 hover:bg-red-100 transition cursor-pointer"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
 
-              <div className="flex shrink-0 gap-2">
-                <button
-                  type="button"
-                  onClick={() => openEdit(r)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#C7D2FE] bg-[#EEF2FF] px-3.5 py-2 text-xs font-bold text-[#4338CA] hover:bg-[#E0E7FF] transition cursor-pointer"
-                >
-                  <Pencil className="h-3.5 w-3.5" /> Edit
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDelete(r.id, r.version)}
-                  className="rounded-xl border border-red-100 bg-red-50/70 p-2 text-red-600 hover:bg-red-100 transition cursor-pointer"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
-              </div>
+              {r.releaseNotes && (
+                <div className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-xs text-[#475569] whitespace-pre-line leading-relaxed">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#6366F1] mb-1">
+                    Release Notes
+                  </p>
+                  {r.releaseNotes}
+                </div>
+              )}
             </div>
           </div>
         ))}

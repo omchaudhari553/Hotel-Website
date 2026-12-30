@@ -4,7 +4,7 @@ import {
   Monitor,
   CheckCircle2,
   Home,
-  Receipt,
+  ReceiptIndianRupee,
   Package,
   BedDouble,
   CreditCard,
@@ -19,7 +19,7 @@ import { demoChapters } from '../../data/features';
 
 const chapterIcons = {
   dashboard: Home,
-  billing: Receipt,
+  billing: ReceiptIndianRupee,
   inventory: Package,
   customers: BedDouble,
   reports: CreditCard,
@@ -52,22 +52,22 @@ function WorkspaceContent({ activeId, current }) {
   if (activeId === 'dashboard') {
     return (
       <div className="space-y-4">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {current.metrics.map((m, idx) => {
             const style = metricIconStyles[idx % metricIconStyles.length];
             const MetricIcon = style.Icon;
             return (
               <div
                 key={m.label}
-                className="rounded-[12px] border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-2xs"
+                className="rounded-[12px] border border-[#E7E5E4] bg-[#FFFFFF] p-2.5 sm:p-4 shadow-2xs"
               >
                 <div
-                  className={`mb-2.5 inline-flex h-8 w-8 items-center justify-center rounded-lg border ${style.box}`}
+                  className={`mb-1.5 sm:mb-2.5 inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg border ${style.box}`}
                 >
-                  <MetricIcon className="h-4 w-4" />
+                  <MetricIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </div>
-                <p className="text-xs font-medium text-[#78716C]">{m.label}</p>
-                <p className="mt-0.5 text-xl font-extrabold text-[#1C1917] font-display">
+                <p className="text-[10px] sm:text-xs font-medium text-[#78716C] truncate">{m.label}</p>
+                <p className="mt-0.5 text-sm sm:text-xl font-extrabold text-[#1C1917] font-display">
                   {m.value}
                 </p>
               </div>
@@ -356,8 +356,8 @@ export default function ScreenshotGallery() {
       <div className="overflow-hidden rounded-[20px] border border-[#E7E5E4] bg-[#FFFFFF] shadow-lg">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left Vertical Feature List */}
-          <div className="border-b lg:border-b-0 lg:border-r border-[#E7E5E4] bg-[#FFFFFF] p-5 sm:p-6 lg:col-span-4">
-            <p className="mb-4 px-2 text-xs font-semibold uppercase tracking-wider text-[#78716C]">
+          <div className="border-b lg:border-b-0 lg:border-r border-[#E7E5E4] bg-[#FFFFFF] p-3.5 sm:p-6 lg:col-span-4">
+            <p className="mb-2.5 sm:mb-4 px-2 text-xs font-semibold uppercase tracking-wider text-[#78716C]">
               Feature List
             </p>
             <div
@@ -369,13 +369,13 @@ export default function ScreenshotGallery() {
                 const active = chapter.id === activeId;
                 const Icon = chapterIcons[chapter.id] || Home;
                 return (
-                  <div key={chapter.id} className="py-1.5 first:pt-0 last:pb-0">
+                  <div key={chapter.id} className="py-1 first:pt-0 last:pb-0">
                     <button
                       type="button"
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveId(chapter.id)}
-                      className={`flex w-full items-center gap-3 rounded-[10px] px-3.5 py-3 text-left text-sm font-semibold transition-all cursor-pointer ${active
+                      className={`flex w-full items-center gap-2.5 sm:gap-3 rounded-[10px] px-3 py-2 sm:px-3.5 sm:py-3 text-left text-xs sm:text-sm font-semibold transition-all cursor-pointer ${active
                         ? 'bg-gradient-to-r from-[#B45309] via-[#7C2D12] to-[#431407] text-[#FFFFFF] shadow-sm'
                         : 'text-[#57534E] hover:bg-[#FFF7ED] hover:text-[#7C2D12]'
                         }`}

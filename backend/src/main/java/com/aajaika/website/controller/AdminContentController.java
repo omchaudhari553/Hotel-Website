@@ -122,6 +122,10 @@ public class AdminContentController {
     @PostMapping("/plans")
     @ResponseStatus(HttpStatus.CREATED)
     public PricingPlan createPlan(@RequestBody PricingPlan plan, Authentication auth) {
+        if (plan.getCtaLabel() == null || plan.getCtaLabel().isBlank()) plan.setCtaLabel("Choose Plan");
+        if (plan.getScope() == null || plan.getScope().isBlank()) plan.setScope("Hotel & Restaurant POS");
+        if (plan.getLimitsText() == null || plan.getLimitsText().isBlank()) plan.setLimitsText("Full Module Access");
+        if (plan.getTaxText() == null || plan.getTaxText().isBlank()) plan.setTaxText("18% GST Extra");
         PricingPlan saved = pricingPlanRepository.save(plan);
         recordAudit(auth, "CREATE_PLAN", "PLAN", String.valueOf(saved.getId()), "Created plan: " + saved.getName());
         return saved;

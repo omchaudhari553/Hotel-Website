@@ -267,22 +267,22 @@ export default function DemoPlayer() {
               {/* Chapter 1: Live Hotel Overview */}
               {selectedChapter.id === 'dashboard' && (
                 <>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    <div className="rounded-[12px] border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-2xs">
-                      <p className="text-xs font-medium text-[#78716C]">Settled Invoices</p>
-                      <p className="mt-1 text-xl font-extrabold text-[#2563EB] font-display">
+                  <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                    <div className="rounded-[12px] border border-[#E7E5E4] bg-[#FFFFFF] p-2.5 sm:p-4 shadow-2xs">
+                      <p className="text-[10px] sm:text-xs font-medium text-[#78716C] truncate">Settled Invoices</p>
+                      <p className="mt-1 text-base sm:text-xl font-extrabold text-[#2563EB] font-display">
                         {22 + transactions.length}
                       </p>
                     </div>
-                    <div className="rounded-[12px] border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-2xs">
-                      <p className="text-xs font-medium text-[#78716C]">Available Tables</p>
-                      <p className="mt-1 text-xl font-extrabold text-[#10B981] font-display">
+                    <div className="rounded-[12px] border border-[#E7E5E4] bg-[#FFFFFF] p-2.5 sm:p-4 shadow-2xs">
+                      <p className="text-[10px] sm:text-xs font-medium text-[#78716C] truncate">Available Tables</p>
+                      <p className="mt-1 text-base sm:text-xl font-extrabold text-[#10B981] font-display">
                         {availableCount} / {tables.length}
                       </p>
                     </div>
-                    <div className="rounded-[12px] border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-2xs">
-                      <p className="text-xs font-medium text-[#78716C]">Today&apos;s Collection</p>
-                      <p className="mt-1 text-xl font-extrabold text-[#B45309] font-display">
+                    <div className="rounded-[12px] border border-[#E7E5E4] bg-[#FFFFFF] p-2.5 sm:p-4 shadow-2xs">
+                      <p className="text-[10px] sm:text-xs font-medium text-[#78716C] truncate">Today&apos;s Collection</p>
+                      <p className="mt-1 text-base sm:text-xl font-extrabold text-[#B45309] font-display">
                         ₹{totalCollection.toLocaleString('en-IN')}
                       </p>
                     </div>
@@ -533,7 +533,7 @@ export default function DemoPlayer() {
                       </form>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                       {menu.map((dish) => (
                         <button
                           key={dish.name}

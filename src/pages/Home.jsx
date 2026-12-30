@@ -11,7 +11,7 @@ import {
   FileCheck2,
   Utensils,
   Printer,
-  Receipt,
+  ReceiptIndianRupee,
   CreditCard,
   LifeBuoy,
 } from 'lucide-react';
@@ -56,7 +56,7 @@ const howItWorksSteps = [
     title: 'Generate Bill & Print',
     desc: 'Convert served KOTs into an itemised GST invoice and print 80mm thermal or A4 receipts.',
     moduleName: 'Billing / Invoices',
-    Icon: Receipt,
+    Icon: ReceiptIndianRupee,
   },
   {
     step: '04',
@@ -75,10 +75,10 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
   const features =
     Array.isArray(previewFeatures) && previewFeatures.length > 0
       ? previewFeatures.map((f) => ({
-          ...f,
-          id: f.slug || f.id,
-          image: f.imageUrl || f.image,
-        }))
+        ...f,
+        id: f.slug || f.id,
+        image: f.imageUrl || f.image,
+      }))
       : siteFeatures;
   const [activeWorkflowStep, setActiveWorkflowStep] = useState(0);
   const currentStep = howItWorksSteps[activeWorkflowStep] || howItWorksSteps[0];
@@ -119,7 +119,7 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
                   'Manage your hotel and restaurant operations with Aajaika. Bring your day-to-day business workflows together with tools designed to simplify management and help you stay in control.'}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
                 <Button to="/download" variant="primary" size="lg">
                   <Download className="h-5 w-5" />
                   {homeData.primaryCta || 'Download Aajaika'}
@@ -187,7 +187,7 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <div className="rounded-[12px] bg-[#FFFFFF] p-3 border border-[#E7E5E4] shadow-xs">
                       <p className="text-[10px] font-medium text-[#78716C]">Today&apos;s Orders</p>
                       <p className="mt-1 text-base sm:text-lg font-bold text-[#2563EB] font-display">
@@ -238,7 +238,7 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
           </div>
 
           {/* Trust / Benefit Strip */}
-          <div className="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="hidden sm:grid mt-14 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {trustItems.map((item) => (
               <div
                 key={item}
@@ -448,18 +448,16 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
                     key={item.step}
                     type="button"
                     onClick={() => setActiveWorkflowStep(idx)}
-                    className={`group relative flex w-full items-start gap-4 rounded-[18px] border p-4 sm:p-5 text-left transition-all duration-300 cursor-pointer ${
-                      isActive
-                        ? 'border-[#B45309] bg-[#FFFFFF] shadow-lg shadow-[#7C2D12]/10'
-                        : 'border-transparent bg-transparent hover:border-[#E7E5E4] hover:bg-[#FFFFFF]/80'
-                    }`}
+                    className={`group relative flex w-full items-start gap-4 rounded-[18px] border p-4 sm:p-5 text-left transition-all duration-300 cursor-pointer ${isActive
+                      ? 'border-[#B45309] bg-[#FFFFFF] shadow-lg shadow-[#7C2D12]/10'
+                      : 'border-transparent bg-transparent hover:border-[#E7E5E4] hover:bg-[#FFFFFF]/80'
+                      }`}
                   >
                     <span
-                      className={`relative z-10 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] text-sm font-extrabold transition-all duration-300 ${
-                        isActive
-                          ? 'bg-gradient-to-br from-[#7C2D12] to-[#B45309] text-white shadow-md shadow-[#7C2D12]/25 scale-105'
-                          : 'border border-[#FED7AA] bg-[#FFF7ED] text-[#7C2D12] group-hover:bg-[#FDE68A]/50'
-                      }`}
+                      className={`relative z-10 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] text-sm font-extrabold transition-all duration-300 ${isActive
+                        ? 'bg-gradient-to-br from-[#7C2D12] to-[#B45309] text-white shadow-md shadow-[#7C2D12]/25 scale-105'
+                        : 'border border-[#FED7AA] bg-[#FFF7ED] text-[#7C2D12] group-hover:bg-[#FDE68A]/50'
+                        }`}
                     >
                       {item.step}
                     </span>
@@ -470,9 +468,8 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
                           {item.tag} · {item.moduleName}
                         </span>
                         <StepIcon
-                          className={`h-4 w-4 shrink-0 ${
-                            isActive ? 'text-[#B45309]' : 'text-[#A8A29E]'
-                          }`}
+                          className={`h-4 w-4 shrink-0 ${isActive ? 'text-[#B45309]' : 'text-[#A8A29E]'
+                            }`}
                         />
                       </div>
                       <h3 className="mt-1 text-base sm:text-lg font-bold text-[#1C1917] font-display">
@@ -527,7 +524,7 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
                             <QrCode className="h-3 w-3" /> QR Ordering Active
                           </span>
                         </div>
-                        <div className="grid grid-cols-3 gap-2.5">
+                        <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
                           {[
                             { name: 'Table 01', sub: 'Available · 4 Seats', cls: 'border-[#A7F3D0] bg-[#ECFDF5] text-[#059669]' },
                             { name: 'Table 02', sub: 'Occupied · ₹189', cls: 'border-[#FECACA] bg-[#FEF2F2] text-[#EF4444]' },
@@ -536,9 +533,9 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
                             { name: 'Table 05', sub: 'Occupied · ₹860', cls: 'border-[#FECACA] bg-[#FEF2F2] text-[#EF4444]' },
                             { name: 'QR #19', sub: 'New Guest Order', cls: 'border-[#FED7AA] bg-[#FFF7ED] text-[#B45309]' },
                           ].map((t) => (
-                            <div key={t.name} className={`rounded-xl border p-2.5 text-center ${t.cls}`}>
-                              <p className="text-xs font-bold">{t.name}</p>
-                              <p className="mt-0.5 text-[10px] font-medium">{t.sub}</p>
+                            <div key={t.name} className={`rounded-xl border p-2 sm:p-2.5 text-center ${t.cls}`}>
+                              <p className="text-[11px] sm:text-xs font-bold">{t.name}</p>
+                              <p className="mt-0.5 text-[9px] sm:text-[10px] font-medium leading-tight">{t.sub}</p>
                             </div>
                           ))}
                         </div>
@@ -624,18 +621,18 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
                             Reconciled
                           </span>
                         </div>
-                        <div className="grid grid-cols-3 gap-2.5 text-center">
-                          <div className="rounded-xl border border-[#E7E5E4] bg-white p-3">
+                        <div className="grid grid-cols-3 gap-2 sm:gap-2.5 text-center">
+                          <div className="rounded-xl border border-[#E7E5E4] bg-white p-2.5 sm:p-3">
                             <p className="text-[10px] text-[#78716C]">UPI QR</p>
-                            <p className="mt-0.5 text-sm font-extrabold text-[#2563EB]">₹26,850</p>
+                            <p className="mt-0.5 text-xs sm:text-sm font-extrabold text-[#2563EB]">₹26,850</p>
                           </div>
-                          <div className="rounded-xl border border-[#E7E5E4] bg-white p-3">
+                          <div className="rounded-xl border border-[#E7E5E4] bg-white p-2.5 sm:p-3">
                             <p className="text-[10px] text-[#78716C]">Cash</p>
-                            <p className="mt-0.5 text-sm font-extrabold text-[#059669]">₹14,200</p>
+                            <p className="mt-0.5 text-xs sm:text-sm font-extrabold text-[#059669]">₹14,200</p>
                           </div>
-                          <div className="rounded-xl border border-[#E7E5E4] bg-white p-3">
+                          <div className="rounded-xl border border-[#E7E5E4] bg-white p-2.5 sm:p-3">
                             <p className="text-[10px] text-[#78716C]">Card / POS</p>
-                            <p className="mt-0.5 text-sm font-extrabold text-[#B45309]">₹7,200</p>
+                            <p className="mt-0.5 text-xs sm:text-sm font-extrabold text-[#B45309]">₹7,200</p>
                           </div>
                         </div>
                         <div className="flex items-center justify-between rounded-xl border border-[#FED7AA] bg-[#FFF7ED] px-3.5 py-2.5 text-xs">
@@ -665,11 +662,10 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
                             type="button"
                             aria-label={`View step ${s.step}`}
                             onClick={() => setActiveWorkflowStep(i)}
-                            className={`h-2 rounded-full transition-all cursor-pointer ${
-                              activeWorkflowStep === i
-                                ? 'w-6 bg-[#F59E0B]'
-                                : 'w-2 bg-white/30 hover:bg-white/50'
-                            }`}
+                            className={`h-2 rounded-full transition-all cursor-pointer ${activeWorkflowStep === i
+                              ? 'w-6 bg-[#F59E0B]'
+                              : 'w-2 bg-white/30 hover:bg-white/50'
+                              }`}
                           />
                         ))}
                       </div>
@@ -811,17 +807,17 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
                 </p>
 
                 {/* 2x2 Checkmark Highlights */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 max-w-md pt-1">
+                <div className="grid grid-cols-2 gap-x-3 sm:gap-x-6 gap-y-2 max-w-md pt-1">
                   {(Array.isArray(homeData.ctaHighlights) && homeData.ctaHighlights.length > 0
                     ? homeData.ctaHighlights
                     : [
-                        '28 Days Free Trial',
-                        'No Credit Card Required',
-                        'GST Ready',
-                        'Free Setup Support',
-                      ]
+                      '28 Days Free Trial',
+                      'No Credit Card Required',
+                      'GST Ready',
+                      'Free Setup Support',
+                    ]
                   ).map((item) => (
-                    <div key={item} className="flex items-center gap-2.5 text-sm font-medium text-white/90">
+                    <div key={item} className="flex items-center gap-2 text-xs sm:text-sm font-medium text-white/90">
                       <span className="inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#10B981] text-white">
                         <CheckCircle2 className="h-3 w-3" />
                       </span>
@@ -831,7 +827,7 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
                   <Link
                     to="/contact?enquiry=demo"
                     className="inline-flex items-center justify-center gap-2 rounded-[12px] bg-gradient-to-r from-[#EA580C] to-[#F59E0B] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#F59E0B]/25 transition-all hover:brightness-110"
@@ -857,11 +853,11 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
 
               {/* Right Tilted Tablet Mockup with Real Aajaika Dashboard & Floating Badges */}
               <div className="lg:col-span-5 relative flex items-center justify-center py-6">
-                <div className="relative w-full max-w-[420px] rotate-2 transition-transform duration-500 hover:rotate-0">
+                <div className="relative w-full max-w-[420px] lg:rotate-2 transition-transform duration-500 hover:rotate-0">
                   {/* Tablet Frame */}
                   <div className="overflow-hidden rounded-[20px] border-[5px] border-[#5C2412] bg-[#FFFFFF] shadow-2xl flex">
                     {/* Mini Sidebar */}
-                    <div className="w-24 shrink-0 bg-[#2A0B03] p-3 flex flex-col justify-between text-white">
+                    <div className="w-20 sm:w-24 shrink-0 bg-[#2A0B03] p-2 sm:p-3 flex flex-col justify-between text-white">
                       <div className="space-y-2.5">
                         <div className="flex items-center gap-1.5 border-b border-white/10 pb-2">
                           <img
@@ -896,7 +892,7 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
                       </div>
 
                       {/* Real 3 KPI Cards */}
-                      <div className="grid grid-cols-3 gap-2">
+                      <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                         <div className="rounded-lg border border-[#E7E5E4] bg-white p-2">
                           <p className="text-[8px] font-medium text-[#78716C]">Today&apos;s Sales</p>
                           <p className="text-[11px] font-extrabold text-[#B45309]">₹48,250</p>
@@ -937,13 +933,13 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
                   </div>
 
                   {/* Floating Badge 1: QR Table Order */}
-                  <div className="absolute -right-3 -top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#431407]/95 px-3 py-1.5 text-[11px] font-semibold text-white shadow-lg backdrop-blur-sm">
-                    <QrCode className="h-3.5 w-3.5 text-[#F59E0B]" />
+                  <div className="absolute -right-1.5 sm:-right-3 -top-2.5 sm:-top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#431407]/95 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[10px] sm:text-[11px] font-semibold text-white shadow-lg backdrop-blur-sm">
+                    <QrCode className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#F59E0B]" />
                     <span>QR Table Order</span>
                   </div>
 
                   {/* Floating Badge 2: +18% Today's Sales */}
-                  <div className="absolute -right-5 top-1/2 -translate-y-1/2 flex items-center gap-2.5 rounded-[12px] border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-[#1C1917] shadow-xl">
+                  <div className="hidden sm:flex absolute -right-5 top-1/2 -translate-y-1/2 items-center gap-2.5 rounded-[12px] border border-[#E7E5E4] bg-[#FFFFFF] px-3 py-2 text-[#1C1917] shadow-xl">
                     <div>
                       <p className="text-xs font-extrabold text-[#059669]">+18%</p>
                       <p className="text-[10px] font-medium text-[#78716C]">Today&apos;s Sales</p>
@@ -960,7 +956,7 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
                   </div>
 
                   {/* Floating Badge 3: GST Invoice Ready */}
-                  <div className="absolute -left-4 -bottom-3 inline-flex items-center gap-2 rounded-[10px] border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-1.5 text-xs font-bold text-[#059669] shadow-xl">
+                  <div className="absolute left-2 sm:-left-4 -bottom-3 inline-flex items-center gap-2 rounded-[10px] border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-1.5 text-xs font-bold text-[#059669] shadow-xl">
                     <FileCheck2 className="h-4 w-4 text-[#10B981]" />
                     <span>GST Invoice Ready</span>
                   </div>

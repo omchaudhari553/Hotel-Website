@@ -17,6 +17,7 @@ import NotFound from './pages/NotFound';
 
 import { SiteContentProvider, useSiteContent } from './context/SiteContentContext';
 import { trackEvent } from './services/api';
+import PageTransitionLoader from './components/common/PageTransitionLoader';
 import { ToastProvider } from './admin/components/ToastContext';
 import RequireAdmin from './admin/components/RequireAdmin';
 import AdminLayout from './admin/components/AdminLayout';
@@ -41,11 +42,20 @@ function ScrollToTopAndTrack() {
 
   useEffect(() => {
     if (hash) {
-      const el = document.getElementById(hash.slice(1));
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-        return;
+      const targetId = hash.slice(1);
+      const scrollToTarget = () => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return true;
+        }
+        return false;
+      };
+      if (!scrollToTarget()) {
+        const timer = setTimeout(scrollToTarget, 150);
+        return () => clearTimeout(timer);
       }
+      return undefined;
     }
     window.scrollTo(0, 0);
     if (!pathname.startsWith('/admin')) {
@@ -114,6 +124,7 @@ export default function App() {
       <ToastProvider>
         <SiteContentProvider>
           <ScrollToTopAndTrack />
+          <PageTransitionLoader />
           <Routes>
             {/* Admin Routes */}
             <Route path="/admin/login" element={<AdminLogin />} />

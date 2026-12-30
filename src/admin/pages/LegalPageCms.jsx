@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Save, Scale, Plus, Trash2, Eye } from 'lucide-react';
+import { Save, Scale, Plus, Trash2, Eye, Monitor, Smartphone } from 'lucide-react';
 import { adminApi } from '../services/adminApi';
 import { useToast } from '../components/ToastContext';
 import { useSiteContent } from '../../context/SiteContentContext';
@@ -20,6 +20,9 @@ export default function LegalPageCms() {
   const [activeKey, setActiveKey] = useState('privacy');
   const [doc, setDoc] = useState(DEFAULT_PRIVACY_DOC);
   const [saving, setSaving] = useState(false);
+  const [previewMode, setPreviewMode] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 'mobile' : 'desktop'
+  );
   const { addToast } = useToast();
   const { refresh } = useSiteContent();
 
@@ -103,7 +106,7 @@ export default function LegalPageCms() {
       {/* Header Banner */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#C7D2FE] bg-gradient-to-r from-[#EEF2FF] to-[#F8FAFC] p-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#4338CA] to-[#6366F1] text-white shadow-sm">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#4338CA] to-[#6366F1] text-white shadow-sm">
             <Scale className="h-5 w-5" />
           </div>
           <div>
@@ -125,13 +128,14 @@ export default function LegalPageCms() {
       </div>
 
       {/* Document Tabs */}
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 sm:gap-2">
         {DOC_TABS.map((t) => (
           <button
             key={t.key}
             type="button"
             onClick={() => setActiveKey(t.key)}
-            className={`rounded-xl px-4 py-2 text-xs font-bold transition cursor-pointer ${
+            title={t.label}
+            className={`rounded-xl px-2 sm:px-4 py-2 text-[10px] sm:text-xs font-bold truncate transition cursor-pointer ${
               activeKey === t.key
                 ? 'bg-gradient-to-r from-[#4338CA] to-[#6366F1] text-white shadow-sm'
                 : 'bg-white border border-[#E2E8F0] text-[#475569] hover:bg-[#EEF2FF]'
@@ -236,15 +240,41 @@ export default function LegalPageCms() {
         </form>
 
         {/* RIGHT: Live Preview */}
-        <div className="xl:col-span-6 sticky top-20 rounded-2xl border border-[#E7E5E4] bg-white shadow-sm overflow-hidden">
-          <div className="flex items-center gap-2 border-b border-[#E7E5E4] bg-[#FFFBF5] px-4 py-2.5 text-xs font-bold text-[#7C2D12]">
-            <Eye className="h-4 w-4 text-[#B45309]" />
-            <span>Live Legal Page Preview (Before Publish)</span>
-          </div>
-          <div className="bg-[#E0E7FF] p-3 h-[74vh] overflow-y-auto overflow-x-hidden">
-            <div style={{ width: '1000px', zoom: 0.52 }} className="rounded-xl overflow-hidden shadow-md">
-              <LegalDocumentView doc={doc} />
+        <div className="xl:col-span-6 xl:sticky xl:top-20 rounded-2xl border border-[#E7E5E4] bg-white shadow-sm overflow-hidden">
+          <div className="flex items-center justify-between border-b border-[#E7E5E4] bg-[#FFFBF5] px-4 py-2.5">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#7C2D12]">
+              <Eye className="h-4 w-4 text-[#B45309]" />
+              <span>Live Legal Page Preview (Before Publish)</span>
             </div>
+            <div className="flex items-center gap-1 rounded-lg border border-[#E7E5E4] bg-white p-0.5">
+              <button
+                type="button"
+                onClick={() => setPreviewMode('desktop')}
+                className={`rounded-md p-1.5 cursor-pointer ${previewMode === 'desktop' ? 'bg-[#7C2D12] text-white' : 'text-[#78716C]'}`}
+                title="Desktop Preview"
+              >
+                <Monitor className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setPreviewMode('mobile')}
+                className={`rounded-md p-1.5 cursor-pointer ${previewMode === 'mobile' ? 'bg-[#7C2D12] text-white' : 'text-[#78716C]'}`}
+                title="Mobile Preview"
+              >
+                <Smartphone className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+          <div className="bg-[#E0E7FF] p-3 h-[74vh] overflow-y-auto overflow-x-hidden flex justify-center">
+            {previewMode === 'desktop' ? (
+              <div style={{ width: '1000px', zoom: 0.52 }} className="rounded-xl overflow-hidden shadow-md">
+                <LegalDocumentView doc={doc} />
+              </div>
+            ) : (
+              <div className="w-[375px] max-w-full overflow-hidden rounded-xl border border-[#E7E5E4] bg-white shadow-md h-fit">
+                <LegalDocumentView doc={doc} />
+              </div>
+            )}
           </div>
         </div>
       </div>

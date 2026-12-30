@@ -132,7 +132,7 @@ export default function FeaturesManager() {
       {/* Header Banner */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#C7D2FE] bg-gradient-to-r from-[#EEF2FF] to-[#F8FAFC] p-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#4338CA] to-[#6366F1] text-white shadow-sm">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#4338CA] to-[#6366F1] text-white shadow-sm">
             <Layers className="h-5 w-5" />
           </div>
           <div>
@@ -151,27 +151,27 @@ export default function FeaturesManager() {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 items-stretch">
         {items.map((item) => (
           <div
             key={item.id}
-            className="group relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-2xs flex flex-col justify-between gap-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A5B4FC] hover:shadow-lg"
+            className="group relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-2.5 sm:p-4 shadow-2xs flex flex-col justify-between gap-2.5 sm:gap-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A5B4FC] hover:shadow-lg"
           >
             <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#E0E7FF] via-[#C7D2FE] to-[#E0E7FF] group-hover:from-[#4338CA] group-hover:via-[#8B5CF6] group-hover:to-[#7C3AED] transition-all" />
 
-            <div className="space-y-3 pt-1">
+            <div className="space-y-2 sm:space-y-3 pt-1">
               {item.imageUrl && (
-                <div className="relative overflow-hidden rounded-xl border border-[#E2E8F0] bg-gradient-to-b from-[#F8FAFC] to-white aspect-[16/10] p-2 flex items-center justify-center">
+                <div className="relative overflow-hidden rounded-xl border border-[#E2E8F0] bg-gradient-to-b from-[#F8FAFC] to-white aspect-[16/10] p-1.5 sm:p-2 flex items-center justify-center">
                   <img
                     src={item.imageUrl}
                     alt={item.title}
                     className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
                   />
-                  <span className="absolute left-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-lg bg-[#4338CA] text-[10px] font-extrabold text-white shadow-xs">
+                  <span className="absolute left-1.5 top-1.5 sm:left-2.5 sm:top-2.5 flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-lg bg-[#4338CA] text-[9px] sm:text-[10px] font-extrabold text-white shadow-xs">
                     {String(item.stageOrder).padStart(2, '0')}
                   </span>
                   <span
-                    className={`absolute right-2.5 top-2.5 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    className={`absolute right-1.5 top-1.5 sm:right-2.5 sm:top-2.5 rounded-full px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-bold ${
                       item.active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-stone-100 text-stone-500'
                     }`}
                   >
@@ -181,25 +181,25 @@ export default function FeaturesManager() {
               )}
 
               <div>
-                <span className="inline-block rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#6366F1]">
+                <span className="inline-block rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#6366F1] truncate max-w-full">
                   {item.category}
                 </span>
-                <h3 className="text-sm font-extrabold text-[#0F172A] mt-1.5 leading-snug group-hover:text-[#4338CA] transition-colors">
+                <h3 className="text-xs sm:text-sm font-extrabold text-[#0F172A] mt-1 sm:mt-1.5 leading-snug line-clamp-2 group-hover:text-[#4338CA] transition-colors">
                   {item.title}
                 </h3>
-                <p className="text-xs text-[#475569] mt-1.5 line-clamp-2 leading-relaxed">
+                <p className="text-[11px] sm:text-xs text-[#475569] mt-1 sm:mt-1.5 line-clamp-2 leading-relaxed">
                   {item.shortDesc}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#E2E8F0] pt-3 text-xs">
-              <span className="font-mono text-[11px] text-[#64748B] truncate">{item.slug}</span>
-              <div className="flex shrink-0 gap-1.5">
+            <div className="flex items-center justify-between gap-1 border-t border-[#E2E8F0] pt-2.5 sm:pt-3 text-xs">
+              <span className="hidden sm:inline font-mono text-[11px] text-[#64748B] truncate">{item.slug}</span>
+              <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end shrink-0 gap-1.5">
                 <button
                   type="button"
                   onClick={() => openEdit(item)}
-                  className="inline-flex items-center gap-1 rounded-xl border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-1.5 font-bold text-[#4338CA] hover:bg-[#E0E7FF] transition cursor-pointer"
+                  className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-1 rounded-xl border border-[#C7D2FE] bg-[#EEF2FF] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold text-[#4338CA] hover:bg-[#E0E7FF] transition cursor-pointer"
                 >
                   <Pencil className="h-3 w-3" /> Edit
                 </button>

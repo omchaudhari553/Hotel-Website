@@ -22,7 +22,7 @@ import { contactInfo as staticContactInfo } from '../data/releases';
 import { useSiteContent } from '../context/SiteContentContext';
 
 const enquiryMap = {
-  demo: 'Product demo',
+  demo: 'Demo',
   pricing: 'Pricing',
   sales: 'Sales',
   support: 'Technical support',
@@ -34,9 +34,17 @@ const propertyTypes = [
 ];
 
 const purposeOptions = [
-  { label: 'Schedule Live Demo', value: 'Product demo', icon: Bell },
+  { label: 'Schedule Live Demo', value: 'Demo', icon: Bell },
   { label: 'Request Quote', value: 'Pricing', icon: BadgeIndianRupee },
   { label: 'General Enquiry', value: 'Sales', icon: Mail },
+];
+
+const enquiryTypeOptions = [
+  'Demo',
+  'Pricing',
+  'Sales',
+  'Technical support',
+  'Other',
 ];
 
 export default function Contact({ previewContactData = null } = {}) {
@@ -61,7 +69,7 @@ export default function Contact({ previewContactData = null } = {}) {
   );
 
   const [searchParams] = useSearchParams();
-  const initialEnquiry = enquiryMap[searchParams.get('enquiry')] || 'Product demo';
+  const initialEnquiry = enquiryMap[searchParams.get('enquiry')] || 'Demo';
   const planParam = searchParams.get('plan');
 
   const [form, setForm] = useState({
@@ -154,7 +162,7 @@ export default function Contact({ previewContactData = null } = {}) {
   };
 
   const submitLabel =
-    form.enquiryType === 'Product demo'
+    form.enquiryType === 'Demo' || form.enquiryType === 'Product demo'
       ? 'Schedule My Demo & Submit Enquiry'
       : form.enquiryType === 'Pricing'
         ? 'Request Tailored Quote'
@@ -218,13 +226,13 @@ export default function Contact({ previewContactData = null } = {}) {
         ))}
 
         <div className="relative mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
             {/* Left Floating Animated 3D Hotel Lounge Illustration */}
             <motion.div
               initial={{ opacity: 0, x: -24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.55 }}
-              className="hidden lg:flex lg:col-span-3 flex-col items-center relative"
+              className="hidden md:flex md:col-span-3 flex-col items-center relative"
             >
               <motion.div
                 animate={{ y: [0, -10, 0], rotate: [-1, 1, -1] }}
@@ -234,13 +242,13 @@ export default function Contact({ previewContactData = null } = {}) {
                 <img
                   src={contactData.leftImage || '/images/about/about-serve-hotels.png'}
                   alt="Aajaika Boutique Hotel Reception"
-                  className="w-56 xl:w-64 h-auto object-contain drop-shadow-[0_18px_28px_rgba(67,20,7,0.18)]"
+                  className="w-36 lg:w-56 xl:w-64 h-auto object-contain drop-shadow-[0_18px_28px_rgba(67,20,7,0.18)]"
                 />
               </motion.div>
             </motion.div>
 
             {/* Centered Animated Editorial Header */}
-            <div className="lg:col-span-6 mx-auto max-w-2xl text-center space-y-4">
+            <div className="md:col-span-6 mx-auto max-w-2xl text-center space-y-4">
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -303,7 +311,7 @@ export default function Contact({ previewContactData = null } = {}) {
               initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.55 }}
-              className="hidden lg:flex lg:col-span-3 flex-col items-center relative"
+              className="hidden md:flex md:col-span-3 flex-col items-center relative"
             >
               <motion.div
                 animate={{ y: [0, 10, 0], rotate: [1, -1, 1] }}
@@ -313,7 +321,7 @@ export default function Contact({ previewContactData = null } = {}) {
                 <img
                   src={contactData.rightImage || '/images/about-story.png'}
                   alt="Aajaika Hospitality Team & POS Counter"
-                  className="w-56 xl:w-64 h-auto object-contain drop-shadow-[0_18px_28px_rgba(67,20,7,0.18)]"
+                  className="w-36 lg:w-56 xl:w-64 h-auto object-contain drop-shadow-[0_18px_28px_rgba(67,20,7,0.18)]"
                 />
               </motion.div>
             </motion.div>
@@ -387,31 +395,37 @@ export default function Contact({ previewContactData = null } = {}) {
               </div>
 
               {/* Real Interactive Company Location Map */}
-              <div className="overflow-hidden rounded-[16px] border border-[#F59E0B]/25 bg-[#FFFBF5]">
-                <div className="relative h-40 w-full">
+              <div className="overflow-hidden rounded-[18px] border border-[#F59E0B]/25 bg-[#FFFBF5] shadow-lg">
+                <div className="relative h-56 sm:h-64 w-full bg-[#F5EFE6]">
                   <iframe
-                    title="Aajaika Office Location — Karvenagar, Pune"
-                    src="https://maps.google.com/maps?q=Hingne+Home+Colony,+Near+Koliwada+Hotel,+Karvenagar,+Pune,+Maharashtra+411052&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    title="Ajalkar Infotech India Private Limited — Karvenagar, Pune"
+                    src={`https://maps.google.com/maps?q=${encodeURIComponent(
+                      contactData.mapQuery ||
+                        'Ajalkar Infotech India Private Limited, Hingane Home Colony, Karvenagar, Pune, Maharashtra 411052'
+                    )}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     className="h-full w-full border-0"
                     allowFullScreen
                   />
                 </div>
-                <div className="flex items-center justify-between gap-2 bg-[#F5EFE6] px-3.5 py-2.5 text-[11px] text-[#231710] border-t border-[#E6DDD0]">
-                  <span className="flex items-center gap-1.5 font-medium truncate">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#9A3412]" />
+                <div className="flex items-center justify-between gap-3 bg-[#F5EFE6] px-4 py-3 text-xs text-[#231710] border-t border-[#E6DDD0]">
+                  <span className="flex items-center gap-2 font-medium min-w-0">
+                    <MapPin className="h-4 w-4 shrink-0 text-[#9A3412]" />
                     <span className="truncate">
                       {contactInfo.address || 'Karvenagar, Pune, MH 411052 • Near Koliwada Hotel'}
                     </span>
                   </span>
                   <a
-                    href="https://maps.google.com/?q=Hingne+Home+Colony,+Near+Koliwada+Hotel,+Karvenagar,+Pune,+Maharashtra+411052"
+                    href={`https://maps.google.com/?q=${encodeURIComponent(
+                      contactData.mapQuery ||
+                        'Ajalkar Infotech India Private Limited, Hingane Home Colony, Karvenagar, Pune, Maharashtra 411052'
+                    )}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 font-bold text-[#9A3412] hover:underline"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#9A3412]/10 px-2.5 py-1.5 text-[11px] font-bold text-[#9A3412] transition-colors hover:bg-[#9A3412] hover:text-white"
                   >
-                    Map
+                    Open Map
                     <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
@@ -489,12 +503,12 @@ export default function Contact({ previewContactData = null } = {}) {
                   </div>
                 )}
 
-                {/* Purpose Selector Segmented Bar */}
+                {/* Purpose Selector */}
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-[#6E5D50] mb-2">
                     How can we help?
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 rounded-[14px] border border-[#E6DDD0] bg-[#F5EFE6] p-1.5">
+                  <div className="flex flex-wrap sm:grid sm:grid-cols-3 gap-2">
                     {purposeOptions.map((opt) => {
                       const Icon = opt.icon;
                       const active = form.enquiryType === opt.value;
@@ -505,16 +519,16 @@ export default function Contact({ previewContactData = null } = {}) {
                           onClick={() =>
                             setForm((prev) => ({ ...prev, enquiryType: opt.value }))
                           }
-                          className={`inline-flex items-center justify-center gap-2 rounded-[10px] px-3 py-2.5 text-xs font-bold transition-all cursor-pointer ${
+                          className={`inline-flex flex-1 min-w-[130px] items-center justify-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition-all cursor-pointer ${
                             active
-                              ? 'bg-gradient-to-r from-[#7C2D12] to-[#B45309] text-white shadow-sm'
-                              : 'text-[#5C4D42] hover:text-[#231710] hover:bg-white/60'
+                              ? 'border-transparent bg-gradient-to-r from-[#7C2D12] to-[#B45309] text-white shadow-sm'
+                              : 'border-[#E6DDD0] bg-[#FFFBF5] text-[#5C4D42] hover:border-[#FDBA74] hover:bg-[#FFF7ED] hover:text-[#231710]'
                           }`}
                         >
                           <Icon
-                            className={`h-3.5 w-3.5 ${active ? 'text-[#FCD34D]' : 'text-[#9A3412]'}`}
+                            className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-[#FCD34D]' : 'text-[#9A3412]'}`}
                           />
-                          {opt.label}
+                          <span className="whitespace-nowrap">{opt.label}</span>
                         </button>
                       );
                     })}
@@ -606,6 +620,27 @@ export default function Contact({ previewContactData = null } = {}) {
                       />
                     </div>
                     {errors.phone && <p className="mt-1 text-xs text-[#EF4444]">{errors.phone}</p>}
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label
+                      htmlFor="enquiryType"
+                      className="block text-xs font-bold text-[#231710] mb-1.5"
+                    >
+                      Enquiry Type <span className="text-[#EF4444]">*</span>
+                    </label>
+                    <select
+                      id="enquiryType"
+                      value={form.enquiryType}
+                      onChange={updateField('enquiryType')}
+                      className="w-full rounded-[11px] border border-[#E6DDD0] bg-[#FFFBF5] px-4 py-2.5 text-sm text-[#1C1917] focus:bg-[#FFFFFF] focus:border-[#B45309] focus:ring-2 focus:ring-[#F59E0B]/20 focus:outline-none transition-all cursor-pointer"
+                    >
+                      {enquiryTypeOptions.map((type) => (
+                        <option key={type} value={type}>
+                          {type}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 </div>
 
