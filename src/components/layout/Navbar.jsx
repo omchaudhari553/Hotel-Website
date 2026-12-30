@@ -1,0 +1,151 @@
+import { useState, useEffect } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, X, Download } from 'lucide-react';
+import Button from '../common/Button';
+import { useSiteContent } from '../../context/SiteContentContext';
+
+const navLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'Features', to: '/features' },
+  { label: 'Demo', to: '/demo' },
+  { label: 'Pricing', to: '/pricing' },
+  { label: 'About', to: '/about' },
+  { label: 'Contact', to: '/contact' },
+];
+
+export default function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  const { getPage } = useSiteContent();
+  const settings = getPage('settings')?.data || {};
+  const brandName = settings.brandName || 'Aajaika';
+  const logoUrl = settings.logoUrl || '/images/aajaika-logo.png';
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-[#F59E0B]/15 bg-[#431407]/95 text-white shadow-[0_6px_24px_-8px_rgba(67,20,7,0.45)] backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        {/* Brand */}
+        <Link
+          to="/"
+          className="flex items-center gap-2.5 text-white focus-visible:outline-none"
+          aria-label="Aajaika Home"
+        >
+          <img
+            src={logoUrl}
+            alt={`${brandName} Logo`}
+            className="h-9 w-9 shrink-0 object-contain drop-shadow-sm"
+          />
+          <div className="flex flex-col leading-none">
+            <span className="text-lg font-extrabold tracking-tight font-display text-white">
+              {brandName}
+            </span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[#F59E0B]">
+              Hotel &amp; Restro Suite
+            </span>
+          </div>
+        </Link>
+
+        {/* Desktop Nav */}
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1.5">
+          {navLinks.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              className={({ isActive }) =>
+                `whitespace-nowrap px-3.5 py-2 rounded-[10px] text-sm font-medium transition-all duration-200 ${
+                  isActive
+                    ? 'bg-gradient-to-r from-[#7C2D12] to-[#B45309] text-white font-semibold shadow-xs ring-1 ring-[#F59E0B]/30'
+                    : 'text-white/85 hover:text-white hover:bg-white/10'
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* Desktop CTA */}
+        <div className="hidden lg:flex items-center gap-3">
+          <Button to="/contact?enquiry=demo" variant="gold" size="sm">
+            Request Demo
+          </Button>
+          <Button
+            to="/download"
+            variant="primary"
+            size="sm"
+            className="border border-[#F59E0B]/45 bg-gradient-to-r from-[#7C2D12] to-[#B45309] text-white hover:from-[#9A3412] hover:to-[#D97706]"
+          >
+            <Download className="h-4 w-4 text-[#FCD34D]" />
+            Download
+          </Button>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className="lg:hidden inline-flex items-center justify-center rounded-lg p-2 text-white/85 hover:bg-white/10 hover:text-white"
+        >
+          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div
+          id="mobile-navigation"
+          className="lg:hidden border-t border-white/10 bg-[#431407] px-4 py-4 space-y-2"
+        >
+          <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
+            {navLinks.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) =>
+                  `px-3.5 py-2.5 rounded-[10px] text-base font-medium transition-colors ${
+                    isActive
+                      ? 'bg-gradient-to-r from-[#7C2D12] to-[#B45309] text-white font-semibold'
+                      : 'text-white/85 hover:text-white hover:bg-white/10'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="pt-3 border-t border-white/10 flex flex-col gap-2">
+            <Button to="/contact?enquiry=demo" variant="gold" size="md" className="w-full">
+              Request a Demo
+            </Button>
+            <Button
+              to="/download"
+              variant="primary"
+              size="md"
+              className="w-full border border-[#F59E0B]/45 bg-gradient-to-r from-[#7C2D12] to-[#B45309] text-white hover:from-[#9A3412] hover:to-[#D97706]"
+            >
+              <Download className="h-4 w-4 text-[#FCD34D]" />
+              Download Aajaika
+            </Button>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

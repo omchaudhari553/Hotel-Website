@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" fill="none">
+  <rect width="280" height="180" rx="16" fill="#FFFFFF"/>
+  <!-- Support Shield & Headset Hub -->
+  <circle cx="140" cy="90" r="54" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
+  <path d="M104 90 C104 68 120 54 140 54 C160 54 176 68 176 90" stroke="#9A3412" stroke-width="5" stroke-linecap="round"/>
+  <rect x="96" y="84" width="14" height="24" rx="7" fill="#2B1911"/>
+  <rect x="170" y="84" width="14" height="24" rx="7" fill="#2B1911"/>
+  <path d="M177 108 C177 120 162 124 146 124" stroke="#B45309" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="144" cy="124" r="4" fill="#F59E0B"/>
+  <!-- Floating Verified Update Badge -->
+  <g transform="translate(178 34)">
+    <rect width="62" height="28" rx="14" fill="#2B1911"/>
+    <circle cx="15" cy="14" r="6" fill="#10B981"/>
+    <path d="M12.5 14 L14.5 16 L18 12.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="26" y="11" width="26" height="6" rx="3" fill="#FBF7F0"/>
+  </g>
+</svg>

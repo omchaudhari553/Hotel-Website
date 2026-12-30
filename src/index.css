@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+:root {
+  /* AJALKAR / AAJAIKA HOTEL THEME (matching Hotel-Billing data-industry="hotel") */
+  --hotel-sidebar: #431407;       /* Deep Rich Terracotta Brown */
+  --hotel-primary: #7C2D12;       /* Terracotta Brown */
+  --hotel-secondary: #B45309;     /* Amber Brown */
+  --hotel-accent: #F59E0B;        /* Warm Gold */
+  --hotel-light-accent: #FFF7ED;  /* Soft Peach */
+  --hotel-bg: #FFFBF5;            /* Warm Cream */
+  --hotel-card: #FFFFFF;          /* Pure White */
+  --hotel-heading: #1C1917;       /* Deep Charcoal */
+  --hotel-body: #57534E;          /* Warm Slate */
+  --hotel-muted: #78716C;         /* Muted Stone */
+  --hotel-border: #E7E5E4;        /* Warm Gray */
+
+  --success-green: #10B981;
+  --success-bg: #ECFDF5;
+  --success-border: #A7F3D0;
+}
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--hotel-bg);
+    color: var(--hotel-body);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    color: var(--hotel-heading);
+  }
+
+  ::selection {
+    background-color: #FDE68A;
+    color: #431407;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #B45309;
+    outline-offset: 2px;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #D6D3D1 #FFFBF5;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFBF5;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6D3D1;
+  border-radius: 6px;
+  border: 2px solid #FFFBF5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B45309;
+}
+
+/* ==========================================================================
+   AAJAIKA ADMIN PANEL — EXECUTIVE MIDNIGHT INDIGO & ROYAL VIOLET THEME
+   Scoped to .admin-shell so the public website remains 100% untouched.
+   ========================================================================== */
+
+@keyframes adminFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes adminCardStagger {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes adminModalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.admin-page-enter {
+  animation: adminFadeSlideUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.admin-modal-pop {
+  animation: adminModalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.admin-shell {
+  background-color: #F1F4FA;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 15% -5%, rgba(99, 102, 241, 0.14), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 92% 10%, rgba(139, 92, 246, 0.12), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(59, 130, 246, 0.06), transparent 65%);
+  color: #0F172A;
+}
+
+/* Staggered smooth entrance for grid cards on every admin page */
+.admin-shell main .grid > * {
+  animation: adminCardStagger 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.admin-shell main .grid > *:nth-child(1) { animation-delay: 20ms; }
+.admin-shell main .grid > *:nth-child(2) { animation-delay: 55ms; }
+.admin-shell main .grid > *:nth-child(3) { animation-delay: 90ms; }
+.admin-shell main .grid > *:nth-child(4) { animation-delay: 125ms; }
+.admin-shell main .grid > *:nth-child(5) { animation-delay: 160ms; }
+.admin-shell main .grid > *:nth-child(6) { animation-delay: 195ms; }
+.admin-shell main .grid > *:nth-child(7) { animation-delay: 230ms; }
+.admin-shell main .grid > *:nth-child(8) { animation-delay: 265ms; }
+
+/* Executive Page Header Banner polish */
+.admin-shell main > div > div:first-child.rounded-2xl {
+  background-image: linear-gradient(125deg, #FFFFFF 0%, #EEF2FF 55%, #F5F3FF 100%) !important;
+  border-color: rgba(165, 180, 252, 0.55) !important;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 28px -12px rgba(79, 70, 229, 0.16) !important;
+}
+
+/* Global smooth transitions & gradient styling for ALL admin buttons */
+.admin-shell button,
+.admin-shell a[class*="rounded-"] {
+  transition:
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.28s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    filter 0.22s ease;
+}
+
+.admin-shell button:not(:disabled):hover,
+.admin-shell a[class*="rounded-"]:hover {
+  transform: translateY(-1.5px);
+}
+
+.admin-shell button:not(:disabled):active,
+.admin-shell a[class*="rounded-"]:active {
+  transform: scale(0.97) translateY(0);
+}
+
+/* Primary solid, submit & gradient buttons -> Vibrant Indigo-Violet-Fuchsia gradient + sheen sweep */
+.admin-shell button[type="submit"],
+.admin-shell button[class*="bg-[#4338CA]"],
+.admin-shell button[class*="bg-[#6366F1]"],
+.admin-shell button[class*="bg-[#4F46E5]"],
+.admin-shell button[class*="from-[#4338CA]"],
+.admin-shell button[class*="from-[#4F46E5]"],
+.admin-shell button[class*="from-[#6366F1]"],
+.admin-shell a[class*="from-[#4338CA]"],
+.admin-shell a[class*="from-[#6366F1]"] {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(135deg, #4338CA 0%, #6366F1 50%, #8B5CF6 100%) !important;
+  background-size: 170% 170% !important;
+  background-position: 0% 50% !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow:
+    0 4px 14px -2px rgba(79, 70, 229, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.admin-shell button[type="submit"]::after,
+.admin-shell button[class*="from-[#4338CA]"]::after,
+.admin-shell button[class*="from-[#6366F1]"]::after,
+.admin-shell a[class*="from-[#6366F1]"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.28) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.admin-shell button[type="submit"]:not(:disabled):hover::after,
+.admin-shell button[class*="from-[#4338CA]"]:not(:disabled):hover::after,
+.admin-shell button[class*="from-[#6366F1]"]:not(:disabled):hover::after,
+.admin-shell a[class*="from-[#6366F1]"]:hover::after {
+  transform: translateX(120%);
+}
+
+.admin-shell button[type="submit"]:not(:disabled):hover,
+.admin-shell button[class*="bg-[#4338CA]"]:not(:disabled):hover,
+.admin-shell button[class*="bg-[#6366F1]"]:not(:disabled):hover,
+.admin-shell button[class*="bg-[#4F46E5]"]:not(:disabled):hover,
+.admin-shell button[class*="from-[#4338CA]"]:not(:disabled):hover,
+.admin-shell button[class*="from-[#4F46E5]"]:not(:disabled):hover,
+.admin-shell button[class*="from-[#6366F1]"]:not(:disabled):hover,
+.admin-shell a[class*="from-[#4338CA]"]:hover,
+.admin-shell a[class*="from-[#6366F1]"]:hover {
+  background-position: 100% 50% !important;
+  box-shadow:
+    0 10px 24px -4px rgba(99, 102, 241, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Danger / Delete buttons -> Rose-Crimson gradient */
+.admin-shell button[class*="text-red-"]:not([class*="bg-red-50"]):hover,
+.admin-shell button[class*="text-rose-"]:not([class*="bg-rose-50"]):hover,
+.admin-shell button[class*="bg-red-600"] {
+  background-image: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 16px -3px rgba(225, 29, 72, 0.4);
+}
+
+.admin-shell button[class*="bg-red-50"],
+.admin-shell button[class*="bg-rose-50"] {
+  background-image: linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%) !important;
+  border-color: #FECDD3 !important;
+}
+
+.admin-shell button[class*="bg-red-50"]:hover,
+.admin-shell button[class*="bg-rose-50"]:hover {
+  background-image: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 16px -3px rgba(225, 29, 72, 0.35);
+}
+
+/* Secondary / bordered buttons -> Crisp glass gradient with indigo hover */
+.admin-shell main button[class*="border-"]:not([type="submit"]):not([class*="bg-[#4338CA]"]):not([class*="bg-[#6366F1]"]):not([class*="bg-[#4F46E5]"]):not([class*="text-red-"]):not([class*="text-rose-"]):not([class*="bg-white/"]):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="from-[#"]),
+.admin-shell main a[class*="border-"]:not([class*="from-[#"]):not([class*="bg-white/"]) {
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border-color: #E2E8F0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.admin-shell main button[class*="border-"]:not([type="submit"]):not([class*="bg-[#4338CA]"]):not([class*="bg-[#6366F1]"]):not([class*="bg-[#4F46E5]"]):not([class*="text-red-"]):not([class*="text-rose-"]):not([class*="bg-white/"]):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="from-[#"]):hover,
+.admin-shell main a[class*="border-"]:not([class*="from-[#"]):not([class*="bg-white/"]):hover {
+  background-image: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+  border-color: #818CF8;
+  color: #3730A3;
+  box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.22);
+}
+
+/* Elevated Cards & Smooth Hover Polish */
+.admin-shell main .rounded-2xl,
+.admin-shell main .rounded-3xl {
+  transition:
+    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.22s ease;
+}
+
+.admin-shell main .grid > .rounded-2xl {
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.04),
+    0 6px 18px -10px rgba(79, 70, 229, 0.12);
+}
+
+.admin-shell main .grid > .rounded-2xl:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 18px 34px -12px rgba(79, 70, 229, 0.2),
+    0 6px 14px -6px rgba(15, 23, 42, 0.07);
+  border-color: #A5B4FC;
+}
+
+/* Focus rings inside admin */
+.admin-shell input,
+.admin-shell select,
+.admin-shell textarea {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.admin-shell input:focus,
+.admin-shell select:focus,
+.admin-shell textarea:focus {
+  border-color: #6366F1 !important;
+  box-shadow: 0 0 0 3.5px rgba(99, 102, 241, 0.16) !important;
+  outline: none !important;
+}

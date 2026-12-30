@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none">
+  <defs>
+    <linearGradient id="ue-bg" x1="0" y1="0" x2="360" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </linearGradient>
+    <linearGradient id="ue-tablet" x1="90" y1="45" x2="270" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B1911"/>
+      <stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="ue-amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="240" rx="20" fill="url(#ue-bg)"/>
+  <!-- Subtle faded paper ledger behind -->
+  <g opacity="0.45" transform="translate(34 54) rotate(-8)">
+    <rect width="74" height="96" rx="8" fill="#FFFFFF" stroke="#DFD3C3" stroke-width="2"/>
+    <line x1="12" y1="22" x2="62" y2="22" stroke="#D6C7B8" stroke-width="3" stroke-linecap="round"/>
+    <line x1="12" y1="36" x2="54" y2="36" stroke="#E6DDD0" stroke-width="3" stroke-linecap="round"/>
+    <line x1="12" y1="50" x2="58" y2="50" stroke="#E6DDD0" stroke-width="3" stroke-linecap="round"/>
+    <line x1="12" y1="64" x2="44" y2="64" stroke="#E6DDD0" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Main Unified POS Tablet -->
+  <rect x="92" y="42" width="184" height="134" rx="16" fill="url(#ue-tablet)" stroke="#B45309" stroke-width="2"/>
+  <rect x="104" y="54" width="160" height="110" rx="10" fill="#1C100B"/>
+  <!-- Top bar inside tablet -->
+  <rect x="114" y="64" width="54" height="8" rx="4" fill="#F59E0B"/>
+  <circle cx="248" cy="68" r="5" fill="#10B981"/>
+  <!-- Chart & KPI cards inside tablet -->
+  <rect x="114" y="82" width="66" height="36" rx="6" fill="#2B1911" stroke="#5C3A28"/>
+  <rect x="122" y="90" width="28" height="5" rx="2.5" fill="#E7C896"/>
+  <rect x="122" y="101" width="44" height="8" rx="3" fill="#F59E0B"/>
+  <rect x="188" y="82" width="66" height="36" rx="6" fill="#2B1911" stroke="#5C3A28"/>
+  <path d="M196 108 L208 98 L220 103 L234 90 L246 95" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom sync bar -->
+  <rect x="114" y="126" width="140" height="28" rx="6" fill="#2B1911" stroke="#5C3A28"/>
+  <rect x="122" y="137" width="84" height="6" rx="3" fill="#D6C7B8" opacity="0.6"/>
+  <rect x="216" y="134" width="30" height="12" rx="6" fill="url(#ue-amber)"/>
+  <!-- Tablet Stand -->
+  <path d="M164 176 L204 176 L214 196 L154 196 Z" fill="#431407"/>
+  <rect x="138" y="196" width="92" height="8" rx="4" fill="#2B1911"/>
+  <!-- Floating Cloud Sync Node -->
+  <g transform="translate(262 34)">
+    <rect width="66" height="44" rx="12" fill="#FFFFFF" stroke="#FDBA74" stroke-width="2"/>
+    <path d="M22 27 H44 C47 27 49 24.5 49 21.5 C49 18.8 47 16.6 44.3 16.2 C43.3 12.6 40 10 36 10 C31.4 10 27.6 13.4 27 17.8 C23.8 18.2 21 20.6 21 23.8 C21 25.6 21.5 27 22 27 Z" fill="#F59E0B" opacity="0.2" stroke="#D97706" stroke-width="2"/>
+    <circle cx="35" cy="21" r="2.5" fill="#9A3412"/>
+  </g>
+</svg>

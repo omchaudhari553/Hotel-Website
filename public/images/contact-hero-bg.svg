@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ch-base" x1="0" y1="0" x2="1600" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBF3E8"/>
+      <stop offset="50%" stop-color="#FFFBF5"/>
+      <stop offset="100%" stop-color="#F9EFE2"/>
+    </linearGradient>
+    <radialGradient id="ch-glow-left" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 420) scale(460 320)">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#B45309" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FBF7F0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ch-glow-right" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1420 110) scale(480 340)">
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FBF7F0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ch-arch-stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B45309" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#7C2D12" stop-opacity="0.12"/>
+    </linearGradient>
+    <pattern id="ch-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#B45309" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="520" fill="url(#ch-base)"/>
+  <rect width="1600" height="520" fill="url(#ch-glow-left)"/>
+  <rect width="1600" height="520" fill="url(#ch-glow-right)"/>
+
+  <!-- Subtle Dot Grids on Left & Right Edges -->
+  <rect x="0" y="210" width="340" height="310" fill="url(#ch-dots)" opacity="0.65"/>
+  <rect x="1260" y="0" width="340" height="300" fill="url(#ch-dots)" opacity="0.65"/>
+
+  <!-- Left Architectural Hospitality Arches -->
+  <path d="M -30 520 V 210 C -30 95, 190 95, 190 210 V 520" stroke="url(#ch-arch-stroke)" stroke-width="1.6" fill="#F5EFE6" fill-opacity="0.35"/>
+  <path d="M 35 520 V 250 C 35 160, 195 160, 195 250 V 520" stroke="url(#ch-arch-stroke)" stroke-width="1.2"/>
+  <path d="M 105 520 V 300 C 105 225, 245 225, 245 300 V 520" stroke="#D97706" stroke-opacity="0.2" stroke-width="1.1"/>
+
+  <!-- Right Architectural Hospitality Arches -->
+  <path d="M 1630 0 V 310 C 1630 425, 1410 425, 1410 310 V 0" stroke="url(#ch-arch-stroke)" stroke-width="1.6" fill="#F5EFE6" fill-opacity="0.35"/>
+  <path d="M 1565 0 V 270 C 1565 360, 1405 360, 1405 270 V 0" stroke="url(#ch-arch-stroke)" stroke-width="1.2"/>
+  <path d="M 1495 0 V 220 C 1495 295, 1355 295, 1355 220 V 0" stroke="#D97706" stroke-opacity="0.2" stroke-width="1.1"/>
+
+  <!-- Sweeping Silk Contour Ribbons -->
+  <path d="M -40 360 C 140 320, 220 450, 410 530" stroke="#D97706" stroke-opacity="0.28" stroke-width="1.3"/>
+  <path d="M -40 385 C 140 345, 220 475, 410 555" stroke="#B45309" stroke-opacity="0.22" stroke-width="1.1"/>
+  <path d="M -40 410 C 140 370, 220 500, 410 580" stroke="#7C2D12" stroke-opacity="0.16" stroke-width="1"/>
+
+  <path d="M 1190 -10 C 1380 70, 1460 200, 1640 160" stroke="#D97706" stroke-opacity="0.28" stroke-width="1.3"/>
+  <path d="M 1215 -10 C 1405 70, 1485 200, 1665 160" stroke="#B45309" stroke-opacity="0.22" stroke-width="1.1"/>
+  <path d="M 1240 -10 C 1430 70, 1510 200, 1690 160" stroke="#7C2D12" stroke-opacity="0.16" stroke-width="1"/>
+</svg>

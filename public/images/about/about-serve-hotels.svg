@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" fill="none">
+  <rect width="280" height="180" rx="16" fill="#FBF7F0"/>
+  <!-- Boutique Hotel Lounge Arch & Reception -->
+  <path d="M74 148 V70 C74 36 206 36 206 70 V148" fill="#FFFDF9" stroke="#DFD3C3" stroke-width="2"/>
+  <rect x="64" y="108" width="152" height="40" rx="10" fill="#2B1911"/>
+  <rect x="58" y="100" width="164" height="12" rx="6" fill="#E7C896"/>
+  <!-- Brass Bell -->
+  <path d="M98 100 C98 90 114 90 114 100 Z" fill="#F59E0B"/>
+  <circle cx="106" cy="89" r="2.5" fill="#B45309"/>
+  <!-- Guest Directory & GST Summary Card -->
+  <rect x="136" y="54" width="56" height="44" rx="6" fill="#FFFFFF" stroke="#9A3412" stroke-width="1.8"/>
+  <circle cx="150" cy="68" r="5" fill="#FDBA74"/>
+  <rect x="160" y="65" width="24" height="4" rx="2" fill="#2B1911"/>
+  <rect x="144" y="80" width="38" height="4" rx="2" fill="#CBD5E1"/>
+  <rect x="144" y="88" width="28" height="4" rx="2" fill="#10B981"/>
+</svg>

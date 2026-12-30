@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" fill="none">
+  <rect width="280" height="180" rx="16" fill="#FBF7F0"/>
+  <!-- Warm pendant lights -->
+  <line x1="88" y1="0" x2="88" y2="34" stroke="#9A3412" stroke-width="2"/>
+  <path d="M74 34 H102 L96 46 H80 Z" fill="#F59E0B"/>
+  <line x1="192" y1="0" x2="192" y2="34" stroke="#9A3412" stroke-width="2"/>
+  <path d="M178 34 H206 L200 46 H184 Z" fill="#F59E0B"/>
+  <!-- Dining Table 1 -->
+  <rect x="46" y="88" width="76" height="46" rx="10" fill="#B45309" stroke="#7C2D12" stroke-width="2"/>
+  <rect x="54" y="96" width="60" height="30" rx="6" fill="#FFFDF9" opacity="0.2"/>
+  <!-- Chairs -->
+  <rect x="66" y="68" width="36" height="14" rx="5" fill="#431407"/>
+  <rect x="66" y="140" width="36" height="14" rx="5" fill="#431407"/>
+  <!-- QR Standee on Table 1 -->
+  <rect x="76" y="98" width="16" height="22" rx="3" fill="#FFFFFF" stroke="#2B1911" stroke-width="1.5"/>
+  <rect x="80" y="102" width="8" height="8" fill="#2B1911"/>
+  <!-- Dining Table 2 -->
+  <rect x="158" y="88" width="76" height="46" rx="10" fill="#B45309" stroke="#7C2D12" stroke-width="2"/>
+  <rect x="178" y="68" width="36" height="14" rx="5" fill="#431407"/>
+  <rect x="178" y="140" width="36" height="14" rx="5" fill="#431407"/>
+  <circle cx="182" cy="111" r="9" fill="#FFFFFF" stroke="#E6DDD0" stroke-width="1.5"/>
+  <circle cx="210" cy="111" r="9" fill="#FFFFFF" stroke="#E6DDD0" stroke-width="1.5"/>
+  <!-- Live Table Status Pill -->
+  <rect x="96" y="14" width="88" height="24" rx="12" fill="#2B1911"/>
+  <circle cx="110" cy="26" r="4" fill="#10B981"/>
+  <rect x="120" y="23" width="50" height="6" rx="3" fill="#FBF7F0"/>
+</svg>

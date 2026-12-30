@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" fill="none">
+  <rect width="280" height="180" rx="16" fill="#FFFFFF"/>
+  <!-- 80mm Thermal Printer -->
+  <rect x="34" y="76" width="72" height="58" rx="10" fill="#2B1911"/>
+  <rect x="46" y="42" width="48" height="38" rx="4" fill="#FBF7F0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="54" y1="53" x2="86" y2="53" stroke="#9A3412" stroke-width="2.5"/>
+  <line x1="54" y1="62" x2="82" y2="62" stroke="#94A3B8" stroke-width="2"/>
+  <line x1="54" y1="70" x2="76" y2="70" stroke="#94A3B8" stroke-width="2"/>
+  <!-- QR Standee -->
+  <rect x="122" y="64" width="48" height="70" rx="8" fill="#FFF7ED" stroke="#F59E0B" stroke-width="2"/>
+  <rect x="132" y="76" width="28" height="28" rx="3" fill="#2B1911"/>
+  <rect x="137" y="81" width="7" height="7" fill="#FFFFFF"/>
+  <rect x="148" y="81" width="7" height="7" fill="#FFFFFF"/>
+  <rect x="137" y="92" width="7" height="7" fill="#FFFFFF"/>
+  <rect x="132" y="112" width="28" height="6" rx="3" fill="#9A3412"/>
+  <!-- KDS Screen -->
+  <rect x="184" y="50" width="64" height="50" rx="8" fill="#1C100B" stroke="#431407" stroke-width="2"/>
+  <rect x="192" y="58" width="22" height="14" rx="3" fill="#F59E0B"/>
+  <rect x="218" y="58" width="22" height="14" rx="3" fill="#10B981"/>
+  <rect x="192" y="76" width="48" height="16" rx="3" fill="#2B1911"/>
+  <rect x="208" y="100" width="16" height="18" fill="#431407"/>
+  <rect x="194" y="118" width="44" height="6" rx="3" fill="#2B1911"/>
+</svg>
