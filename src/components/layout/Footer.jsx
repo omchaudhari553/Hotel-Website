@@ -40,9 +40,9 @@ export default function Footer() {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-2 gap-8 lg:grid-cols-12">
           {/* Column 1: Brand Summary & Social Icons */}
-          <div className="sm:col-span-2 lg:col-span-3 space-y-5">
+          <div className="col-span-2 lg:col-span-3 space-y-5">
             <Link to="/" className="group inline-flex items-center gap-3 text-white">
               <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl p-[2px] transition-transform duration-300 group-hover:scale-105">
                 <span
@@ -123,7 +123,7 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Quick Links */}
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h3 className="text-sm font-bold tracking-wide text-white">
               Quick Links
             </h3>
@@ -167,7 +167,7 @@ export default function Footer() {
           </div>
 
           {/* Column 3: Features */}
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h3 className="text-sm font-bold tracking-wide text-white">
               Features
             </h3>
@@ -201,7 +201,7 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Core Capabilities */}
-          <div className="lg:col-span-2">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-2">
             <h3 className="text-sm font-bold tracking-wide text-white">
               Core Capabilities
             </h3>
@@ -235,7 +235,7 @@ export default function Footer() {
           </div>
 
           {/* Column 5: Contact Us */}
-          <div className="sm:col-span-2 lg:col-span-3">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-3">
             <h3 className="text-sm font-bold tracking-wide text-white">
               Contact Us
             </h3>

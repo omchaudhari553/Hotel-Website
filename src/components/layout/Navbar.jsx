@@ -1,16 +1,27 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, Download } from 'lucide-react';
+import {
+  Menu,
+  X,
+  Download,
+  Home,
+  Layers,
+  PlayCircle,
+  BadgeIndianRupee,
+  Info,
+  Mail,
+  ChevronRight,
+} from 'lucide-react';
 import Button from '../common/Button';
 import { useSiteContent } from '../../context/SiteContentContext';
 
 const navLinks = [
-  { label: 'Home', to: '/' },
-  { label: 'Features', to: '/features' },
-  { label: 'Demo', to: '/demo' },
-  { label: 'Pricing', to: '/pricing' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'Home', to: '/', icon: Home },
+  { label: 'Features', to: '/features', icon: Layers },
+  { label: 'Demo', to: '/demo', icon: PlayCircle },
+  { label: 'Pricing', to: '/pricing', icon: BadgeIndianRupee },
+  { label: 'About', to: '/about', icon: Info },
+  { label: 'Contact', to: '/contact', icon: Mail },
 ];
 
 export default function Navbar() {
@@ -20,6 +31,11 @@ export default function Navbar() {
   const settings = getPage('settings')?.data || {};
   const brandName = settings.brandName || 'Aajaika';
   const logoUrl = settings.logoUrl || '/images/aajaika-logo.png';
+
+  const handleNavClick = () => {
+    setMobileOpen(false);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  };
 
   useEffect(() => {
     setMobileOpen(false);
@@ -39,6 +55,7 @@ export default function Navbar() {
         {/* Brand */}
         <Link
           to="/"
+          onClick={handleNavClick}
           className="group flex items-center gap-3 text-white focus-visible:outline-none"
           aria-label="Aajaika Home"
         >
@@ -77,6 +94,7 @@ export default function Navbar() {
               key={item.to}
               to={item.to}
               end={item.to === '/'}
+              onClick={handleNavClick}
               className={({ isActive }) =>
                 `whitespace-nowrap px-3.5 py-2 rounded-[10px] text-sm font-medium transition-all duration-200 ${
                   isActive
@@ -92,13 +110,14 @@ export default function Navbar() {
 
         {/* Desktop CTA */}
         <div className="hidden lg:flex items-center gap-3">
-          <Button to="/contact?enquiry=demo" variant="gold" size="sm">
+          <Button to="/contact?enquiry=demo" variant="gold" size="sm" onClick={handleNavClick}>
             Request Demo
           </Button>
           <Button
             to="/download"
             variant="primary"
             size="sm"
+            onClick={handleNavClick}
             className="border border-[#F59E0B]/45 bg-gradient-to-r from-[#7C2D12] to-[#B45309] text-white hover:from-[#9A3412] hover:to-[#D97706]"
           >
             <Download className="h-4 w-4 text-[#FCD34D]" />
@@ -123,35 +142,66 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="lg:hidden border-t border-white/10 bg-[#431407] px-4 py-4 space-y-2"
+          className="lg:hidden border-t border-[#F59E0B]/20 bg-gradient-to-b from-[#3A1105] to-[#240902] px-4 py-4 space-y-3 shadow-2xl"
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
-            {navLinks.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) =>
-                  `px-3.5 py-2.5 rounded-[10px] text-base font-medium transition-colors ${
-                    isActive
-                      ? 'bg-gradient-to-r from-[#7C2D12] to-[#B45309] text-white font-semibold'
-                      : 'text-white/85 hover:text-white hover:bg-white/10'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
+          <nav aria-label="Mobile navigation" className="flex flex-col space-y-1.5">
+            {navLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  onClick={handleNavClick}
+                  className={({ isActive }) =>
+                    `group flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                      isActive
+                        ? 'bg-gradient-to-r from-[#7C2D12] to-[#B45309] border border-[#F59E0B]/40 text-white font-semibold shadow-md'
+                        : 'border border-transparent text-white/85 hover:text-white hover:bg-white/[0.07] hover:border-white/10'
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <span className="flex items-center gap-3">
+                        <span
+                          className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
+                            isActive
+                              ? 'bg-white/15 text-[#FDE68A]'
+                              : 'bg-white/[0.06] text-[#F59E0B] group-hover:bg-white/10'
+                          }`}
+                        >
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <span>{item.label}</span>
+                      </span>
+                      <ChevronRight
+                        className={`h-4 w-4 transition-transform group-hover:translate-x-0.5 ${
+                          isActive ? 'text-[#FDE68A]' : 'text-white/35'
+                        }`}
+                      />
+                    </>
+                  )}
+                </NavLink>
+              );
+            })}
           </nav>
-          <div className="pt-3 border-t border-white/10 flex flex-col gap-2">
-            <Button to="/contact?enquiry=demo" variant="gold" size="md" className="w-full">
+          <div className="pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <Button
+              to="/contact?enquiry=demo"
+              variant="gold"
+              size="md"
+              onClick={handleNavClick}
+              className="w-full justify-center shadow-md"
+            >
               Request a Demo
             </Button>
             <Button
               to="/download"
               variant="primary"
               size="md"
-              className="w-full border border-[#F59E0B]/45 bg-gradient-to-r from-[#7C2D12] to-[#B45309] text-white hover:from-[#9A3412] hover:to-[#D97706]"
+              onClick={handleNavClick}
+              className="w-full justify-center border border-[#F59E0B]/45 bg-gradient-to-r from-[#7C2D12] to-[#B45309] text-white hover:from-[#9A3412] hover:to-[#D97706] shadow-md"
             >
               <Download className="h-4 w-4 text-[#FCD34D]" />
               Download Aajaika

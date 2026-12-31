@@ -65,7 +65,8 @@ const DEFAULT_WORKFLOW_STEPS = [
 ];
 
 const DEFAULT_HOME = {
-  eyebrow: 'Hotel & Restaurant Management Software',
+  heroVideoUrl: '/website%20video.mp4',
+  heroBgImage: '/images/home-hero-bg.jpg',
   heroTitle: 'One Platform.',
   heroTitleAccent: 'Complete Business Control.',
   heroSubtitle:
@@ -73,13 +74,6 @@ const DEFAULT_HOME = {
   primaryCta: 'Download Aajaika',
   secondaryCta: 'Explore Features',
   demoCta: 'Request a Demo',
-  platformNote: 'Windows 10/11 Desktop & Modern Browsers',
-  trustItems: [
-    'Windows Desktop & Web Access',
-    'Built for Hotels, Restaurants & Cafés',
-    'Thermal & Standard Invoice Printing',
-    'Guided Onboarding & Technical Support',
-  ],
 
   capabilitiesEyebrow: 'Core Capabilities',
   capabilitiesHeading: 'Everything needed to run daily hospitality operations',
@@ -440,12 +434,28 @@ function HomePageCmsInner() {
                   <div className="flex items-center gap-2 border-b border-[#E2E8F0] pb-2">
                     <LayoutTemplate className="h-4 w-4 text-[#6366F1]" />
                     <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#4338CA]">
-                      Hero Headline &amp; Copy
+                      Hero Video, Background &amp; Copy
                     </span>
                   </div>
-                  <div>
-                    <label className="block font-bold uppercase text-[#64748B] mb-1">Eyebrow Tag</label>
-                    <input value={data.eyebrow} onChange={(e) => update('eyebrow', e.target.value)} className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#6366F1] focus:bg-white focus:outline-none" />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block font-bold uppercase text-[#64748B] mb-1">Hero Video URL</label>
+                      <input
+                        value={data.heroVideoUrl || ''}
+                        onChange={(e) => update('heroVideoUrl', e.target.value)}
+                        placeholder="/website%20video.mp4"
+                        className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#6366F1] focus:bg-white focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-bold uppercase text-[#64748B] mb-1">Hero Background Image URL</label>
+                      <input
+                        value={data.heroBgImage || ''}
+                        onChange={(e) => update('heroBgImage', e.target.value)}
+                        placeholder="/images/home-hero-bg.jpg"
+                        className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#6366F1] focus:bg-white focus:outline-none"
+                      />
+                    </div>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -471,23 +481,10 @@ function HomePageCmsInner() {
                       <input value={data.secondaryCta} onChange={(e) => update('secondaryCta', e.target.value)} className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-sm text-[#0F172A] focus:border-[#6366F1] focus:bg-white focus:outline-none" />
                     </div>
                     <div>
-                      <label className="block font-bold uppercase text-[#64748B] mb-1">Demo Link</label>
+                      <label className="block font-bold uppercase text-[#64748B] mb-1">Demo Button</label>
                       <input value={data.demoCta} onChange={(e) => update('demoCta', e.target.value)} className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-sm text-[#0F172A] focus:border-[#6366F1] focus:bg-white focus:outline-none" />
                     </div>
                   </div>
-                  <div>
-                    <label className="block font-bold uppercase text-[#64748B] mb-1">Platform Availability Note</label>
-                    <input value={data.platformNote} onChange={(e) => update('platformNote', e.target.value)} className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#6366F1] focus:bg-white focus:outline-none" />
-                  </div>
-                </div>
-
-                <div className="rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-2xs">
-                  <HighlightsEditor
-                    label="Trust Bar Highlights"
-                    items={data.trustItems || []}
-                    onChange={(next) => update('trustItems', next)}
-                    placeholder="e.g. Windows Desktop & Web Access"
-                  />
                 </div>
               </>
             )}

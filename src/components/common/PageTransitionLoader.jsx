@@ -69,8 +69,8 @@ export default function PageTransitionLoader() {
             {brandName}
           </span>
           <span className="mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#F59E0B]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B] animate-ping" />
-            {brandTagline}
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F59E0B] animate-ping" />
+            Hotel &amp; Restro Suite
           </span>
         </div>
 

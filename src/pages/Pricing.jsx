@@ -66,13 +66,6 @@ export default function Pricing() {
           transition={{ duration: 0.4 }}
           className="mx-auto max-w-3xl text-center space-y-3"
         >
-          <div className="inline-flex items-center justify-center gap-2.5">
-            <span aria-hidden="true" className="h-[2px] w-6 rounded-full bg-[#B45309]" />
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#B45309]">
-              Aajaika Commercial Pricing
-            </span>
-            <span aria-hidden="true" className="h-[2px] w-6 rounded-full bg-[#B45309]" />
-          </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1C1917] font-display">
             Select the right plan for your{' '}
             <span className="bg-gradient-to-r from-[#7C2D12] via-[#B45309] to-[#EA580C] bg-clip-text text-transparent">
@@ -90,22 +83,20 @@ export default function Pricing() {
             <button
               type="button"
               onClick={() => setBillingCycle('MONTHLY')}
-              className={`rounded-full px-7 py-2.5 text-sm font-semibold transition-all cursor-pointer ${
-                billingCycle === 'MONTHLY'
-                  ? 'bg-gradient-to-r from-[#431407] to-[#7C2D12] text-white shadow-sm'
-                  : 'text-[#57534E] hover:text-[#1C1917]'
-              }`}
+              className={`rounded-full px-7 py-2.5 text-sm font-semibold transition-all cursor-pointer ${billingCycle === 'MONTHLY'
+                ? 'bg-gradient-to-r from-[#431407] to-[#7C2D12] text-white shadow-sm'
+                : 'text-[#57534E] hover:text-[#1C1917]'
+                }`}
             >
               Monthly
             </button>
             <button
               type="button"
               onClick={() => setBillingCycle('ANNUAL')}
-              className={`rounded-full px-7 py-2.5 text-sm font-semibold transition-all cursor-pointer ${
-                billingCycle === 'ANNUAL'
-                  ? 'bg-gradient-to-r from-[#431407] to-[#7C2D12] text-white shadow-sm'
-                  : 'text-[#57534E] hover:text-[#1C1917]'
-              }`}
+              className={`rounded-full px-7 py-2.5 text-sm font-semibold transition-all cursor-pointer ${billingCycle === 'ANNUAL'
+                ? 'bg-gradient-to-r from-[#431407] to-[#7C2D12] text-white shadow-sm'
+                : 'text-[#57534E] hover:text-[#1C1917]'
+                }`}
             >
               Annual
             </button>
@@ -114,11 +105,10 @@ export default function Pricing() {
 
         {/* Clean Equal-Height Executive Plan Cards with Gradients & Motion */}
         <div
-          className={`mt-8 mx-auto grid grid-cols-1 gap-4 sm:gap-5 items-stretch ${
-            billingCycle === 'MONTHLY'
-              ? 'max-w-[1380px] md:grid-cols-2 lg:grid-cols-4'
-              : 'max-w-6xl lg:grid-cols-3'
-          }`}
+          className={`mt-8 mx-auto grid grid-cols-1 gap-4 sm:gap-5 items-stretch ${billingCycle === 'MONTHLY'
+            ? 'max-w-[1380px] md:grid-cols-2 lg:grid-cols-4'
+            : 'max-w-6xl lg:grid-cols-3'
+            }`}
         >
           {displayedPlans.map((plan, idx) => {
             const isMatched = recommendedId === plan.id;
@@ -136,19 +126,17 @@ export default function Pricing() {
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.35, delay: idx * 0.08 }}
                 onClick={() => setRecommendedId(plan.id)}
-                className={`group relative overflow-hidden rounded-2xl flex flex-col justify-between transition-shadow duration-200 cursor-pointer ${
-                  isMatched
-                    ? 'border-2 border-[#B45309] bg-gradient-to-b from-[#FFFFFF] via-[#FFF9F2] to-[#FFF2E2] ring-4 ring-[#F59E0B]/15 shadow-[0_24px_54px_-16px_rgba(124,45,18,0.24)]'
-                    : 'border border-[#E7E5E4] bg-gradient-to-b from-[#FFFFFF] to-[#FFFBF5] shadow-[0_8px_24px_-12px_rgba(28,25,23,0.07)] hover:border-[#FDBA74] hover:shadow-[0_18px_40px_-14px_rgba(124,45,18,0.14)]'
-                }`}
+                className={`group relative overflow-hidden rounded-2xl flex flex-col justify-between transition-shadow duration-200 cursor-pointer ${isMatched
+                  ? 'border-2 border-[#B45309] bg-gradient-to-b from-[#FFFFFF] via-[#FFF9F2] to-[#FFF2E2] ring-4 ring-[#F59E0B]/15 shadow-[0_24px_54px_-16px_rgba(124,45,18,0.24)]'
+                  : 'border border-[#E7E5E4] bg-gradient-to-b from-[#FFFFFF] to-[#FFFBF5] shadow-[0_8px_24px_-12px_rgba(28,25,23,0.07)] hover:border-[#FDBA74] hover:shadow-[0_18px_40px_-14px_rgba(124,45,18,0.14)]'
+                  }`}
               >
                 {/* Top Gradient Accent Bar */}
                 <div
-                  className={`h-1.5 w-full transition-all duration-300 ${
-                    isMatched
-                      ? 'bg-gradient-to-r from-[#7C2D12] via-[#F59E0B] to-[#EA580C]'
-                      : 'bg-gradient-to-r from-[#F5EFE6] via-[#FDBA74]/60 to-[#F5EFE6] group-hover:from-[#9A3412] group-hover:via-[#F59E0B] group-hover:to-[#D97706]'
-                  }`}
+                  className={`h-1.5 w-full transition-all duration-300 ${isMatched
+                    ? 'bg-gradient-to-r from-[#7C2D12] via-[#F59E0B] to-[#EA580C]'
+                    : 'bg-gradient-to-r from-[#F5EFE6] via-[#FDBA74]/60 to-[#F5EFE6] group-hover:from-[#9A3412] group-hover:via-[#F59E0B] group-hover:to-[#D97706]'
+                    }`}
                 />
 
                 <div className="p-5 sm:p-5.5 flex-1 flex flex-col justify-between">
@@ -156,11 +144,10 @@ export default function Pricing() {
                     <div className="flex items-center justify-between gap-1.5 min-h-[36px]">
                       <div className="flex items-center gap-2 min-w-0">
                         <div
-                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-105 ${
-                            isMatched
-                              ? 'bg-gradient-to-br from-[#431407] to-[#9A3412] text-[#FCD34D] shadow-xs'
-                              : 'bg-gradient-to-br from-[#FFF7ED] to-[#FFEDD5] border border-[#FED7AA] text-[#9A3412]'
-                          }`}
+                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-105 ${isMatched
+                            ? 'bg-gradient-to-br from-[#431407] to-[#9A3412] text-[#FCD34D] shadow-xs'
+                            : 'bg-gradient-to-br from-[#FFF7ED] to-[#FFEDD5] border border-[#FED7AA] text-[#9A3412]'
+                            }`}
                         >
                           <Icon className="h-4 w-4" />
                         </div>
@@ -220,11 +207,10 @@ export default function Pricing() {
                       to={`/contact?enquiry=pricing&plan=${plan.id}&cycle=${billingCycle.toLowerCase()}`}
                       variant={isMatched ? 'primary' : 'secondary'}
                       size="md"
-                      className={`w-full whitespace-nowrap text-[13px] px-3 ${
-                        isMatched
-                          ? 'bg-gradient-to-r from-[#7C2D12] via-[#B45309] to-[#D97706] shadow-[0_10px_24px_-6px_rgba(180,83,9,0.4)]'
-                          : ''
-                      }`}
+                      className={`w-full whitespace-nowrap text-[13px] px-3 ${isMatched
+                        ? 'bg-gradient-to-r from-[#7C2D12] via-[#B45309] to-[#D97706] shadow-[0_10px_24px_-6px_rgba(180,83,9,0.4)]'
+                        : ''
+                        }`}
                     >
                       {plan.ctaLabel}
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

@@ -231,10 +231,6 @@ function ContactPageCmsInner() {
                   <Headphones className="h-4 w-4 text-[#6366F1]" />
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#4338CA]">Contact Hero</span>
                 </div>
-                <div>
-                  <label className="block font-bold uppercase text-[#64748B] mb-1">Eyebrow Tag</label>
-                  <input value={data.eyebrow || ''} onChange={(e) => update('eyebrow', e.target.value)} className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-sm" />
-                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block font-bold uppercase text-[#64748B] mb-1">Hero Heading (Part 1)</label>

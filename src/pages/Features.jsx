@@ -36,7 +36,7 @@ export default function Features() {
     if (paused) return undefined;
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % features.length);
-    }, 2600);
+    }, 1350);
     return () => clearInterval(timer);
   }, [paused]);
 
@@ -80,14 +80,6 @@ export default function Features() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             {/* Left Column: Centered on mobile, left-aligned on desktop */}
             <div className="lg:col-span-6 space-y-4 text-center lg:text-left">
-              <div className="inline-flex items-center justify-center lg:justify-start gap-2.5">
-                <span aria-hidden="true" className="h-[2px] w-6 rounded-full bg-[#B45309]" />
-                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#B45309]">
-                  Product Capabilities · 8 Core Modules
-                </span>
-                <span aria-hidden="true" className="lg:hidden h-[2px] w-6 rounded-full bg-[#B45309]" />
-              </div>
-
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1C1917] font-display leading-[1.12] text-balance">
                 Built for practical{' '}
                 <span className="bg-gradient-to-r from-[#7C2D12] to-[#D97706] bg-clip-text text-transparent">
@@ -99,19 +91,6 @@ export default function Features() {
                 Every module in Aajaika is designed to keep billing counters fast, kitchen orders
                 synchronised, inventory accurate, and daily GST reporting effortless.
               </p>
-
-              {/* Quick Highlight Strip */}
-              <div className="hidden sm:flex flex-wrap items-center gap-2 pt-1">
-                {quickHighlights.map((item) => (
-                  <span
-                    key={item}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#E7E5E4] bg-[#FFFFFF]/95 px-3 py-1.5 text-xs font-semibold text-[#1C1917] shadow-2xs"
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
-                    {item}
-                  </span>
-                ))}
-              </div>
             </div>
 
             {/* Right Column: Orbiting / Rotating Feature Image Slides */}
@@ -139,8 +118,8 @@ export default function Features() {
                       }}
                       transition={{
                         type: 'spring',
-                        stiffness: 180,
-                        damping: 22,
+                        stiffness: 260,
+                        damping: 24,
                       }}
                       style={{ zIndex: orbit.zIndex }}
                       aria-label={`Preview ${feature.title}`}

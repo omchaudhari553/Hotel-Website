@@ -131,8 +131,94 @@ export default function EnquiriesManager() {
         </span>
       </div>
 
-      {/* Enquiries Table */}
-      <div className="overflow-x-auto rounded-2xl border border-[#E2E8F0] bg-white shadow-sm">
+      {/* Mobile Card List (zero horizontal scroll) */}
+      <div className="md:hidden overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm divide-y divide-[#E2E8F0]">
+        {items.length === 0 ? (
+          <div className="px-4 py-12 text-center text-xs text-[#64748B]">
+            <MessageSquare className="mx-auto h-8 w-8 text-[#D6D3D1] mb-2" />
+            <p className="font-semibold">No enquiries found for this filter.</p>
+          </div>
+        ) : (
+          items.map((item) => {
+            const initials = (item.name || 'A')
+              .split(' ')
+              .map((p) => p[0])
+              .slice(0, 2)
+              .join('')
+              .toUpperCase();
+            const badgeClass = STATUS_BADGE[item.status] || 'border-[#C7D2FE] bg-[#EEF2FF] text-[#4F46E5]';
+
+            return (
+              <div key={item.id} className="p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center rounded-lg border border-[#C7D2FE] bg-[#EEF2FF] px-2.5 py-1 font-mono text-[11px] font-bold text-[#4338CA]">
+                    {item.referenceId}
+                  </span>
+                  <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide ${badgeClass}`}>
+                    {item.status}
+                  </span>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#4338CA] to-[#D97706] text-[11px] font-extrabold text-white shadow-2xs">
+                    {initials}
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <p className="font-bold text-[#0F172A] text-sm truncate">{item.name}</p>
+                    <p className="text-[11px] text-[#64748B] flex items-center gap-1.5 break-all">
+                      <Mail className="h-3 w-3 shrink-0 text-[#6366F1]" />
+                      <span>{item.email}</span>
+                    </p>
+                    {item.phone && (
+                      <p className="text-[11px] text-[#64748B] flex items-center gap-1.5">
+                        <Phone className="h-3 w-3 shrink-0 text-[#6366F1]" />
+                        <span>{item.phone}</span>
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F8FAFC] px-3 py-2 text-[11px] text-[#475569]">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#0F172A]">
+                    <Building2 className="h-3.5 w-3.5 text-[#6366F1]" />
+                    {item.businessName || '—'}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-md bg-[#E0E7FF] px-2 py-0.5 text-[10px] font-semibold text-[#4338CA]">
+                      {item.enquiryType}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[#64748B]">
+                      <Calendar className="h-3 w-3" />
+                      {item.createdAt ? new Date(item.createdAt).toLocaleDateString() : ''}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 pt-0.5">
+                  <button
+                    type="button"
+                    onClick={() => openModal(item)}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-2 text-xs font-bold text-[#4338CA] hover:bg-[#E0E7FF] transition cursor-pointer"
+                  >
+                    <Eye className="h-3.5 w-3.5" /> Manage
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(item.id, item.referenceId)}
+                    title="Delete enquiry"
+                    className="inline-flex items-center justify-center rounded-xl border border-red-100 bg-red-50/70 px-3 py-2 text-red-600 hover:bg-red-100 transition cursor-pointer"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Desktop Enquiries Table */}
+      <div className="hidden md:block overflow-x-auto rounded-2xl border border-[#E2E8F0] bg-white shadow-sm">
         <table className="w-full min-w-[760px] text-left text-xs">
           <thead className="border-b border-[#E2E8F0] bg-gradient-to-r from-[#EEF2FF] to-[#F8FAFC] text-[11px] font-extrabold uppercase tracking-wider text-[#4338CA]">
             <tr>

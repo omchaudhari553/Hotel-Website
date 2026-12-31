@@ -91,163 +91,71 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
   );
 
   return (
-    <div className="space-y-24 pb-24">
+    <div className="space-y-6 sm:space-y-8 pb-12">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#FFFBF5] to-[#FFFBF5] border-b border-[#E7E5E4] pt-14 sm:pt-20 pb-14">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-36 right-0 h-[380px] w-[600px] rounded-full bg-gradient-to-tr from-[#7C2D12]/8 via-[#F59E0B]/12 to-transparent blur-3xl"
-        />
-        <PageContainer>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            {/* Hero Copy */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2.5">
-                <span aria-hidden="true" className="h-[2px] w-6 rounded-full bg-[#B45309]" />
-                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#B45309]">
-                  {homeData.eyebrow || 'Hotel & Restaurant Management Software'}
-                </span>
-              </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#1C1917] font-display leading-[1.1]">
-                {homeData.heroTitle || 'One Platform.'}{' '}
-                <span className="bg-gradient-to-r from-[#7C2D12] to-[#D97706] bg-clip-text text-transparent">
+      <section
+        className="relative overflow-hidden border-b border-[#E7E5E4] bg-[#FFFBF5] bg-cover bg-center bg-no-repeat pt-8 sm:pt-12 pb-6 sm:pb-8"
+        style={{ backgroundImage: `url('${homeData.heroBgImage || '/images/home-hero-bg.jpg'}')` }}
+      >
+        <PageContainer className="relative">
+          <div className="mx-auto max-w-5xl">
+            {/* Centered Video Frame matching reference layout */}
+            <div className="relative overflow-hidden rounded-[22px] sm:rounded-[26px] border-[5px] sm:border-[6px] border-white bg-[#1C1917] shadow-[0_24px_60px_-15px_rgba(67,20,7,0.28)] ring-1 ring-[#E7E5E4]">
+              <video
+                src={homeData.heroVideoUrl || '/website%20video.mp4'}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                className="pointer-events-none block w-full aspect-video object-cover select-none"
+              />
+            </div>
+
+            {/* Centered Hero Copy below Video */}
+            <div className="mx-auto max-w-3xl mt-8 sm:mt-10 text-center space-y-5">
+              <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-white font-display leading-[1.12] drop-shadow-[0_3px_14px_rgba(0,0,0,0.85)]">
+                {homeData.heroTitle || 'One Platform.'}
+                <br />
+                <span className="bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#EA580C] bg-clip-text text-transparent drop-shadow-[0_3px_14px_rgba(0,0,0,0.9)]">
                   {homeData.heroTitleAccent || 'Complete Business Control.'}
                 </span>
               </h1>
-              <p className="text-base sm:text-lg text-[#57534E] leading-relaxed max-w-xl">
+
+              <p className="mx-auto text-sm sm:text-lg text-white/95 font-medium leading-relaxed max-w-2xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
                 {homeData.heroSubtitle ||
                   'Manage your hotel and restaurant operations with Aajaika. Bring your day-to-day business workflows together with tools designed to simplify management and help you stay in control.'}
               </p>
 
-              <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
-                <Button to="/download" variant="primary" size="lg">
-                  <Download className="h-5 w-5" />
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-2">
+                <Button
+                  to="/download"
+                  variant="primary"
+                  size="md"
+                  className="bg-gradient-to-r from-[#7C2D12] via-[#9A3412] to-[#B45309] !px-4 !py-2.5 !text-xs sm:!px-5 sm:!py-3 sm:!text-sm shadow-lg shadow-[#7C2D12]/25 hover:brightness-110 hover:-translate-y-0.5 transition-all"
+                >
+                  <Download className="h-4 w-4 sm:h-5 sm:w-5" />
                   {homeData.primaryCta || 'Download Aajaika'}
                 </Button>
-                <Button to="/features" variant="secondary" size="lg">
+                <Button
+                  to="/features"
+                  variant="secondary"
+                  size="md"
+                  className="!px-4 !py-2.5 !text-xs sm:!px-5 sm:!py-3 sm:!text-sm shadow-sm hover:-translate-y-0.5 hover:border-[#B45309]/40 transition-all"
+                >
                   {homeData.secondaryCta || 'Explore Features'}
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </Button>
-                <Button to="/contact?enquiry=demo" variant="ghost" size="lg">
+                <Button
+                  to="/contact?enquiry=demo"
+                  variant="gold"
+                  size="md"
+                  className="!px-4 !py-2.5 !text-xs sm:!px-5 sm:!py-3 sm:!text-sm shadow-md shadow-[#F59E0B]/20 hover:-translate-y-0.5 transition-all"
+                >
                   {homeData.demoCta || 'Request a Demo'}
                 </Button>
               </div>
-
-              <div className="pt-2 flex items-center gap-4 text-xs sm:text-sm text-[#78716C]">
-                <a
-                  href={webAppInfo.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[#7C2D12] hover:text-[#B45309] hover:underline font-semibold"
-                >
-                  Open Web App
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-                <span className="text-[#D6D3D1]">•</span>
-                <span>{homeData.platformNote || 'Windows 10/11 Desktop & Modern Browsers'}</span>
-              </div>
             </div>
-
-            {/* Hero Dashboard Preview matching uploaded Aajaika Hotel Screenshot */}
-            <div className="lg:col-span-6">
-              <div className="rounded-[18px] border border-[#E7E5E4] bg-[#FFFFFF] overflow-hidden shadow-xl flex">
-                {/* Mini Terracotta Sidebar */}
-                <div className="hidden sm:flex w-40 shrink-0 flex-col justify-between bg-[#431407] p-3 text-white">
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-2 border-b border-white/10 pb-2.5">
-                      <img
-                        src="/images/aajaika-logo.png"
-                        alt="Aajaika Logo"
-                        className="h-7 w-7 shrink-0 object-contain"
-                      />
-                      <span className="text-sm font-bold tracking-tight">Aajaika</span>
-                    </div>
-                    <div className="space-y-1 text-[11px]">
-                      <div className="rounded-md bg-gradient-to-r from-[#7C2D12] to-[#B45309] px-2.5 py-1.5 font-semibold text-white">
-                        Hotel Overview
-                      </div>
-                      <div className="px-2.5 py-1.5 text-white/75">KOT</div>
-                      <div className="px-2.5 py-1.5 text-white/75">Billing / Invoices</div>
-                      <div className="px-2.5 py-1.5 text-white/75">Tables</div>
-                      <div className="px-2.5 py-1.5 text-white/75">Menu Items</div>
-                      <div className="px-2.5 py-1.5 text-white/75">Staff</div>
-                    </div>
-                  </div>
-                  <div className="rounded-md bg-gradient-to-r from-[#B45309] to-[#D97706] px-2 py-1.5 text-center text-[10px] font-semibold text-white">
-                    Active Workspace
-                  </div>
-                </div>
-
-                {/* Main Cream Dashboard Area */}
-                <div className="flex-1 bg-[#FFFBF5] p-4 sm:p-5 space-y-4">
-                  <div className="flex items-center justify-between border-b border-[#E7E5E4] pb-2.5">
-                    <span className="text-sm font-bold text-[#1C1917] font-display">Dashboard</span>
-                    <span className="rounded-full bg-[#FFF7ED] border border-[#FED7AA] px-2.5 py-0.5 text-[11px] font-semibold text-[#B45309]">
-                      Main Branch
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    <div className="rounded-[12px] bg-[#FFFFFF] p-3 border border-[#E7E5E4] shadow-xs">
-                      <p className="text-[10px] font-medium text-[#78716C]">Today&apos;s Orders</p>
-                      <p className="mt-1 text-base sm:text-lg font-bold text-[#2563EB] font-display">
-                        24
-                      </p>
-                    </div>
-                    <div className="rounded-[12px] bg-[#FFFFFF] p-3 border border-[#E7E5E4] shadow-xs">
-                      <p className="text-[10px] font-medium text-[#78716C]">Available Tables</p>
-                      <p className="mt-1 text-base sm:text-lg font-bold text-[#10B981] font-display">
-                        5 / 21
-                      </p>
-                    </div>
-                    <div className="rounded-[12px] bg-[#FFFFFF] p-3 border border-[#E7E5E4] shadow-xs">
-                      <p className="text-[10px] font-medium text-[#78716C]">Occupied Tables</p>
-                      <p className="mt-1 text-base sm:text-lg font-bold text-[#EF4444] font-display">
-                        16 / 21
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="rounded-[12px] bg-[#FFFFFF] border border-[#E7E5E4] p-3.5 space-y-2 shadow-xs">
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-[#78716C] border-b border-[#E7E5E4] pb-1.5">
-                      <span>BILL REQUESTS</span>
-                      <span className="text-[#B45309]">View All →</span>
-                    </div>
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-[#1C1917] font-semibold">Table 02 · ₹189</span>
-                      <span className="rounded bg-gradient-to-r from-[#7C2D12] to-[#B45309] px-2 py-0.5 text-[10px] font-semibold text-white">
-                        Bill →
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-[#1C1917] font-semibold">Table 04 · ₹420</span>
-                      <span className="rounded bg-[#ECFDF5] border border-[#A7F3D0] px-2 py-0.5 text-[10px] font-semibold text-[#059669]">
-                        Settled
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-[#1C1917] font-semibold">Table 09 · Dine-In</span>
-                      <span className="rounded bg-[#FFF7ED] border border-[#FED7AA] px-2 py-0.5 text-[10px] font-semibold text-[#B45309]">
-                        Active
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Trust / Benefit Strip */}
-          <div className="hidden sm:grid mt-14 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {trustItems.map((item) => (
-              <div
-                key={item}
-                className="flex items-center gap-2.5 rounded-[12px] border border-[#E7E5E4] bg-[#FFFFFF] px-4 py-3 text-sm font-medium text-[#1C1917] shadow-xs"
-              >
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />
-                <span>{item}</span>
-              </div>
-            ))}
           </div>
         </PageContainer>
       </section>
@@ -307,51 +215,64 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
           />
           <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-2">
             {/* Aajaika Desktop Card */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-[#E7E5E4] bg-[#FFFFFF] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#FDBA74] hover:shadow-lg hover:shadow-[#7C2D12]/10">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-[#E7E5E4] bg-gradient-to-b from-white via-white to-[#FFFBF5]/80 shadow-[0_10px_30px_-14px_rgba(67,20,7,0.16)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#F59E0B]/60 hover:shadow-[0_24px_48px_-16px_rgba(124,45,18,0.24)]">
               <div
                 aria-hidden="true"
-                className="h-1 w-full bg-gradient-to-r from-[#7C2D12] via-[#B45309] to-[#F59E0B]"
+                className="h-1.5 w-full bg-gradient-to-r from-[#7C2D12] via-[#B45309] to-[#F59E0B]"
               />
-              <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#F59E0B]/15 blur-2xl opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+              />
+              <div className="relative flex flex-1 flex-col justify-between">
                 <div>
-                  <div className="mb-3.5 flex items-center justify-between gap-2">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#431407] text-[#F59E0B] shadow-xs transition-transform duration-300 group-hover:scale-105">
-                      <Monitor className="h-5 w-5" />
+                  <div className="border-b border-[#F5EFE6] bg-gradient-to-br from-[#FFFBF5] via-[#FFF7ED]/75 to-white px-4 pt-4 pb-3.5 sm:px-6 sm:pt-5 sm:pb-4">
+                    <div className="mb-2.5 sm:mb-3 flex items-center justify-between gap-2">
+                      <div className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#431407] via-[#7C2D12] to-[#B45309] text-[#FDE68A] shadow-md ring-4 ring-[#FED7AA]/60 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
+                        <Monitor className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FED7AA] bg-white px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-[#B45309] shadow-2xs">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
+                        Windows 10 / 11 · 64-bit
+                      </span>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FED7AA] bg-[#FFF7ED] px-2.5 py-0.5 text-[11px] font-semibold text-[#B45309]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
-                      Windows 10 / 11 · 64-bit
-                    </span>
+
+                    <h3 className="text-lg sm:text-xl font-extrabold text-[#1C1917] font-display group-hover:text-[#7C2D12] transition-colors">
+                      Aajaika Desktop
+                    </h3>
+                    <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-[#57534E] leading-relaxed">
+                      Dedicated Windows application tailored for reception desks, POS counters, and
+                      fast keyboard-driven billing.
+                    </p>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#1C1917] font-display">
-                    Aajaika Desktop
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-[#57534E] leading-relaxed">
-                    Dedicated Windows application tailored for reception desks, POS counters, and
-                    fast keyboard-driven billing.
-                  </p>
-
-                  <ul className="mt-4 space-y-1.5 border-t border-[#E7E5E4] pt-3.5">
+                  <ul className="px-4 py-3 sm:px-6 sm:py-4 space-y-2">
                     {[
                       '80mm thermal receipt & A4/A5 invoice printing',
                       'Fast keyboard shortcuts for busy billing counters',
                       'Verified Windows installer with SHA-256 checksum',
                     ].map((point) => (
-                      <li key={point} className="flex items-center gap-2 text-xs sm:text-sm text-[#1C1917]">
-                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#10B981]" />
+                      <li key={point} className="flex items-center gap-2.5 text-[11.5px] sm:text-sm text-[#1C1917]">
+                        <span className="inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border border-[#A7F3D0] bg-[#ECFDF5] text-[#059669]">
+                          <CheckCircle2 className="h-3 w-3" />
+                        </span>
                         <span>{point}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#E7E5E4] pt-4">
-                  <Button to="/download" variant="primary" size="sm">
+                <div className="mx-4 mb-4 sm:mx-6 sm:mb-6 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between border-t border-[#F5EFE6] pt-3 sm:pt-4">
+                  <Button
+                    to="/download"
+                    variant="primary"
+                    size="sm"
+                    className="w-full sm:w-auto justify-center bg-gradient-to-r from-[#7C2D12] via-[#9A3412] to-[#B45309] shadow-md shadow-[#7C2D12]/25 hover:brightness-110"
+                  >
                     <Download className="h-4 w-4" />
                     Go to Download Center
                   </Button>
-                  <span className="text-[11px] font-semibold text-[#78716C]">
+                  <span className="text-center sm:text-right text-[11px] font-semibold text-[#78716C]">
                     Stable Installer · Free Setup Guide
                   </span>
                 </div>
@@ -359,57 +280,66 @@ export default function Home({ previewHomeData = null, previewFeatures = null } 
             </div>
 
             {/* Aajaika Web App Card */}
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-[#E7E5E4] bg-[#FFFFFF] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#FDBA74] hover:shadow-lg hover:shadow-[#7C2D12]/10">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-[#E7E5E4] bg-gradient-to-b from-white via-white to-[#FFFBF5]/80 shadow-[0_10px_30px_-14px_rgba(67,20,7,0.16)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#10B981]/50 hover:shadow-[0_24px_48px_-16px_rgba(5,150,105,0.2)]">
               <div
                 aria-hidden="true"
-                className="h-1 w-full bg-gradient-to-r from-[#F59E0B] via-[#D97706] to-[#7C2D12]"
+                className="h-1.5 w-full bg-gradient-to-r from-[#059669] via-[#10B981] to-[#F59E0B]"
               />
-              <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#10B981]/15 blur-2xl opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+              />
+              <div className="relative flex flex-1 flex-col justify-between">
                 <div>
-                  <div className="mb-3.5 flex items-center justify-between gap-2">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] bg-gradient-to-br from-[#FFF7ED] to-[#FEF3C7] text-[#B45309] border border-[#FED7AA] shadow-2xs transition-transform duration-300 group-hover:scale-105">
-                      <Globe className="h-5 w-5" />
+                  <div className="border-b border-[#F5EFE6] bg-gradient-to-br from-[#F0FDF4]/50 via-[#FFFBF5] to-white px-4 pt-4 pb-3.5 sm:px-6 sm:pt-5 sm:pb-4">
+                    <div className="mb-2.5 sm:mb-3 flex items-center justify-between gap-2">
+                      <div className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#065F46] via-[#059669] to-[#10B981] text-white shadow-md ring-4 ring-[#A7F3D0]/60 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
+                        <Globe className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A7F3D0] bg-white px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-[#059669] shadow-2xs">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+                        Modern Browsers · Cloud
+                      </span>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[11px] font-semibold text-[#059669]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
-                      Modern Browsers · Cloud
-                    </span>
+
+                    <h3 className="text-lg sm:text-xl font-extrabold text-[#1C1917] font-display group-hover:text-[#065F46] transition-colors">
+                      Aajaika Web App
+                    </h3>
+                    <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-[#57534E] leading-relaxed">
+                      Access sales summaries, inventory status, and customer records from any browser
+                      without local installation.
+                    </p>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#1C1917] font-display">
-                    Aajaika Web App
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-[#57534E] leading-relaxed">
-                    Access sales summaries, inventory status, and customer records from any browser
-                    without local installation.
-                  </p>
-
-                  <ul className="mt-4 space-y-1.5 border-t border-[#E7E5E4] pt-3.5">
+                  <ul className="px-4 py-3 sm:px-6 sm:py-4 space-y-2">
                     {[
                       'Works on Chrome, Microsoft Edge, Firefox & Safari',
                       'Instant owner overview from anywhere with internet',
                       'Zero local installation or manual updates needed',
                     ].map((point) => (
-                      <li key={point} className="flex items-center gap-2 text-xs sm:text-sm text-[#1C1917]">
-                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#10B981]" />
+                      <li key={point} className="flex items-center gap-2.5 text-[11.5px] sm:text-sm text-[#1C1917]">
+                        <span className="inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border border-[#A7F3D0] bg-[#ECFDF5] text-[#059669]">
+                          <CheckCircle2 className="h-3 w-3" />
+                        </span>
                         <span>{point}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#E7E5E4] pt-4">
+                <div className="mx-4 mb-4 sm:mx-6 sm:mb-6 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between border-t border-[#F5EFE6] pt-3 sm:pt-4">
                   <Button
                     href={webAppInfo.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     variant="secondary"
                     size="sm"
+                    className="w-full sm:w-auto justify-center border-[#D6D3D1] bg-[#FFFBF5] hover:border-[#059669]/50 hover:bg-[#ECFDF5]/60 hover:text-[#065F46] shadow-2xs"
                   >
                     Open Web App
                     <ExternalLink className="h-4 w-4" />
                   </Button>
-                  <span className="text-[11px] font-semibold text-[#78716C]">
+                  <span className="text-center sm:text-right text-[11px] font-semibold text-[#78716C]">
                     HTTPS Secured · Browser Ready
                   </span>
                 </div>

@@ -34,14 +34,6 @@ export default function Demo() {
         />
         <PageContainer className="relative text-center">
           <div className="mx-auto max-w-3xl space-y-5">
-            <div className="inline-flex items-center justify-center gap-2.5">
-              <span aria-hidden="true" className="h-[2px] w-6 rounded-full bg-[#B45309]" />
-              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#B45309]">
-                Interactive Product Walkthrough · v{desktopRelease.version}
-              </span>
-              <span aria-hidden="true" className="h-[2px] w-6 rounded-full bg-[#B45309]" />
-            </div>
-
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-display leading-[1.12] bg-gradient-to-r from-[#431407] via-[#7C2D12] to-[#D97706] bg-clip-text text-transparent">
               See how Aajaika works in daily operations
             </h1>
@@ -50,18 +42,6 @@ export default function Demo() {
               Test live KOTs, GST billing calculations, table statuses, and payment summaries right
               here—or request a guided session with our team.
             </p>
-
-            <div className="hidden sm:flex flex-wrap items-center justify-center gap-2.5 pt-1">
-              {demoHighlights.map((item) => (
-                <span
-                  key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E7E5E4] bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-semibold text-[#1C1917] shadow-2xs"
-                >
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
-                  {item}
-                </span>
-              ))}
-            </div>
 
             <div className="mx-auto grid max-w-xs grid-cols-1 items-center justify-center gap-3 pt-2 sm:flex sm:max-w-none sm:flex-wrap">
               <Button to="/contact?enquiry=demo" variant="primary" size="lg" className="w-full sm:w-auto">

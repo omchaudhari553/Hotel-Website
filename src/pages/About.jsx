@@ -794,22 +794,14 @@ export default function About({ previewAboutData = null } = {}) {
             transition={{ duration: 0.45 }}
             className="mx-auto max-w-3xl text-center space-y-5"
           >
-            <div className="inline-flex items-center justify-center gap-2.5">
-              <span aria-hidden="true" className="h-[2px] w-6 rounded-full bg-[#B45309]" />
-              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#B45309]">
-                {aboutData.eyebrow || 'ABOUT AAJAIKA'}
-              </span>
-              <span aria-hidden="true" className="h-[2px] w-6 rounded-full bg-[#B45309]" />
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-[#1C1917] font-display leading-[1.1] text-balance">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1C1917] font-display leading-[1.12] text-balance">
               {aboutData.heroTitle || 'Empowering Restaurants with'}{' '}
               <span className="block sm:inline bg-gradient-to-r from-[#B45309] via-[#D97706] to-[#EA580C] bg-clip-text text-transparent">
                 {aboutData.heroTitleAccent || 'Smarter Technology.'}
               </span>
             </h1>
 
-            <p className="mx-auto max-w-2xl text-sm sm:text-lg text-[#57534E] leading-relaxed px-2 sm:px-0">
+            <p className="mx-auto max-w-xl text-sm sm:text-base text-[#57534E] leading-relaxed px-2 sm:px-0">
               {aboutData.heroSubtitle ||
                 'Aajaika is a modern restaurant management software solution designed to simplify daily business operations, improve efficiency, and help restaurant owners manage their businesses with confidence.'}
             </p>

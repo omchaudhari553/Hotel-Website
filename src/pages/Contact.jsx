@@ -94,22 +94,53 @@ export default function Contact({ previewContactData = null } = {}) {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ state: 'idle', message: '', refId: '' });
 
+  const validateField = (field, rawVal) => {
+    const val = typeof rawVal === 'string' ? rawVal.trim() : rawVal;
+    switch (field) {
+      case 'name':
+        if (!val) return 'Please enter your full name.';
+        if (val.length < 2) return 'Name must be at least 2 characters.';
+        if (!/^[a-zA-Z\s.'-]{2,80}$/.test(val)) return 'Please enter a valid name (letters only).';
+        return undefined;
+      case 'businessName':
+        if (!val) return 'Please enter your hotel or property name.';
+        if (val.length < 2) return 'Property name must be at least 2 characters.';
+        return undefined;
+      case 'email':
+        if (!val) return 'Please enter your email address.';
+        if (!/^[a-zA-Z0-9][a-zA-Z0-9._%+-]*@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(val)) {
+          return 'Please enter a valid email address (must start with a letter or number).';
+        }
+        return undefined;
+      case 'phone': {
+        if (!val) return 'Please enter your 10-digit mobile number.';
+        if (!/^[6-9]\d{9}$/.test(val)) {
+          return 'Enter a valid 10-digit number starting with 6, 7, 8, or 9.';
+        }
+        return undefined;
+      }
+      case 'enquiryType':
+        if (!val) return 'Please select an enquiry type.';
+        return undefined;
+      case 'message':
+        if (!val) return 'Please tell us about your requirements.';
+        if (val.length < 10) return 'Please enter at least 10 characters.';
+        if (val.length > 2000) return 'Requirements must be 2000 characters or fewer.';
+        return undefined;
+      case 'consent':
+        if (!val) return 'Please confirm you agree to our Privacy Policy.';
+        return undefined;
+      default:
+        return undefined;
+    }
+  };
+
   const validate = () => {
+    const fields = ['name', 'businessName', 'email', 'phone', 'enquiryType', 'message', 'consent'];
     const nextErrors = {};
-    if (!form.name.trim()) nextErrors.name = 'Please enter your name.';
-    if (!form.email.trim()) {
-      nextErrors.email = 'Please enter your email address.';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      nextErrors.email = 'Please enter a valid email address.';
-    }
-    if (form.phone.trim() && !/^[+\d\s()-]{7,20}$/.test(form.phone.trim())) {
-      nextErrors.phone = 'Please enter a valid phone number.';
-    }
-    if (!form.message.trim() || form.message.trim().length < 10) {
-      nextErrors.message = 'Please share a brief description (at least 10 characters).';
-    }
-    if (!form.consent) {
-      nextErrors.consent = 'Please confirm you agree to our Privacy Policy.';
+    for (const f of fields) {
+      const err = validateField(f, form[f]);
+      if (err) nextErrors[f] = err;
     }
     return nextErrors;
   };
@@ -119,6 +150,9 @@ export default function Contact({ previewContactData = null } = {}) {
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      const firstKey = Object.keys(validationErrors)[0];
+      const el = document.getElementById(firstKey);
+      if (el) el.focus();
       return;
     }
 
@@ -154,12 +188,31 @@ export default function Contact({ previewContactData = null } = {}) {
   };
 
   const updateField = (field) => (e) => {
-    const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+    let value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+    if (field === 'phone') {
+      value = String(value).replace(/\D/g, '').replace(/^[^6-9]+/, '').slice(0, 10);
+    } else if (field === 'email') {
+      const cleaned = String(value).replace(/^[^a-zA-Z0-9]+/, '').replace(/\s+/g, '');
+      const firstAt = cleaned.indexOf('@');
+      value =
+        firstAt === -1
+          ? cleaned
+          : cleaned.slice(0, firstAt + 1) + cleaned.slice(firstAt + 1).replace(/@/g, '');
+    }
     setForm((prev) => ({ ...prev, [field]: value }));
-    if (errors[field]) {
-      setErrors((prev) => ({ ...prev, [field]: undefined }));
+    if (errors[field] !== undefined) {
+      setErrors((prev) => ({ ...prev, [field]: validateField(field, value) }));
     }
   };
+
+  const handleBlur = (field) => () => {
+    setErrors((prev) => ({ ...prev, [field]: validateField(field, form[field]) }));
+  };
+
+  const inputBorder = (field) =>
+    errors[field]
+      ? 'border-[#EF4444] focus:border-[#EF4444] focus:ring-[#EF4444]/20'
+      : 'border-[#E6DDD0] focus:border-[#B45309] focus:ring-[#F59E0B]/20';
 
   const submitLabel =
     form.enquiryType === 'Demo' || form.enquiryType === 'Product demo'
@@ -183,7 +236,7 @@ export default function Contact({ previewContactData = null } = {}) {
 
       {/* Full-Screen / Full-Bleed Animated Contact Hero Banner */}
       <section
-        className="relative w-full overflow-hidden border-b border-[#E6DDD0] bg-cover bg-center bg-no-repeat py-14 sm:py-20"
+        className="relative w-full overflow-hidden border-b border-[#E6DDD0] bg-[length:100%_100%] sm:bg-cover bg-center bg-no-repeat py-12 sm:py-20"
         style={{ backgroundImage: "url('/images/contact-hero-bg.svg')" }}
       >
         {/* Animated Ambient Glow Orbs */}
@@ -210,10 +263,10 @@ export default function Contact({ previewContactData = null } = {}) {
 
         {/* Floating Sparkling Amber Particles */}
         {[
-          { top: '22%', left: '28%', delay: 0 },
-          { top: '72%', left: '32%', delay: 1.2 },
-          { top: '26%', right: '28%', delay: 0.6 },
-          { top: '68%', right: '31%', delay: 1.8 },
+          { top: '18%', left: '12%', delay: 0 },
+          { top: '72%', left: '16%', delay: 1.2 },
+          { top: '20%', right: '12%', delay: 0.6 },
+          { top: '68%', right: '16%', delay: 1.8 },
         ].map((dot, i) => (
           <motion.span
             key={i}
@@ -221,18 +274,18 @@ export default function Contact({ previewContactData = null } = {}) {
             style={{ top: dot.top, left: dot.left, right: dot.right }}
             animate={{ y: [0, -10, 0], opacity: [0.25, 0.85, 0.25], scale: [0.9, 1.25, 0.9] }}
             transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut', delay: dot.delay }}
-            className="pointer-events-none hidden md:block absolute h-2 w-2 rounded-full bg-[#F59E0B] shadow-[0_0_10px_#F59E0B]"
+            className="pointer-events-none block absolute h-2 w-2 rounded-full bg-[#F59E0B] shadow-[0_0_10px_#F59E0B]"
           />
         ))}
 
-        <div className="relative mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
+        <div className="relative mx-auto w-full max-w-[1400px] px-2 sm:px-6 lg:px-10">
+          <div className="grid grid-cols-12 items-center gap-2 sm:gap-6">
             {/* Left Floating Animated 3D Hotel Lounge Illustration */}
             <motion.div
               initial={{ opacity: 0, x: -24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.55 }}
-              className="hidden md:flex md:col-span-3 flex-col items-center relative"
+              className="flex col-span-3 flex-col items-center relative"
             >
               <motion.div
                 animate={{ y: [0, -10, 0], rotate: [-1, 1, -1] }}
@@ -242,31 +295,18 @@ export default function Contact({ previewContactData = null } = {}) {
                 <img
                   src={contactData.leftImage || '/images/about/about-serve-hotels.png'}
                   alt="Aajaika Boutique Hotel Reception"
-                  className="w-36 lg:w-56 xl:w-64 h-auto object-contain drop-shadow-[0_18px_28px_rgba(67,20,7,0.18)]"
+                  className="w-full max-w-[78px] sm:max-w-[150px] lg:max-w-[224px] xl:max-w-[256px] h-auto object-contain drop-shadow-[0_18px_28px_rgba(67,20,7,0.18)]"
                 />
               </motion.div>
             </motion.div>
 
             {/* Centered Animated Editorial Header */}
-            <div className="md:col-span-6 mx-auto max-w-2xl text-center space-y-4">
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-              >
-                <div className="inline-flex items-center gap-2.5">
-                  <span aria-hidden="true" className="h-[2px] w-6 rounded-full bg-[#B45309]" />
-                  <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#9A3412]">
-                    {contactData.eyebrow || 'HOTEL SOFTWARE SUITE • GET IN TOUCH'}
-                  </span>
-                </div>
-              </motion.div>
-
+            <div className="col-span-6 mx-auto max-w-2xl text-center space-y-2.5 sm:space-y-4">
               <motion.h1
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.08 }}
-                className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#231710] font-display leading-[1.1]"
+                className="text-xl sm:text-5xl font-extrabold tracking-tight text-[#231710] font-display leading-[1.12]"
               >
                 {contactData.heroTitle || "Let's Build Your Property's"}{' '}
                 <span className="bg-gradient-to-r from-[#7C2D12] via-[#B45309] to-[#EA580C] bg-clip-text text-transparent">
@@ -278,14 +318,14 @@ export default function Contact({ previewContactData = null } = {}) {
                 initial={{ scaleX: 0, opacity: 0 }}
                 animate={{ scaleX: 1, opacity: 1 }}
                 transition={{ duration: 0.5, delay: 0.16 }}
-                className="mx-auto h-1 w-16 rounded-full bg-gradient-to-r from-[#7C2D12] via-[#D97706] to-[#F59E0B]"
+                className="mx-auto h-0.5 sm:h-1 w-10 sm:w-16 rounded-full bg-gradient-to-r from-[#7C2D12] via-[#D97706] to-[#F59E0B]"
               />
 
               <motion.p
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.2 }}
-                className="mx-auto max-w-xl text-sm sm:text-base text-[#57534E] leading-relaxed"
+                className="mx-auto max-w-xl text-[11px] sm:text-base text-[#57534E] leading-relaxed"
               >
                 {contactData.heroSubtitle ||
                   "Connect with our team to schedule a live Aajaika demo, request hotel pricing, or discuss your property's counter setup."}
@@ -296,12 +336,12 @@ export default function Contact({ previewContactData = null } = {}) {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.4, delay: 0.28 }}
               >
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#D6D3D1] bg-[#FFFFFF]/95 px-4 py-1.5 text-xs font-medium text-[#57534E] shadow-xs">
-                  <span className="relative flex h-2.5 w-2.5">
+                <div className="inline-flex items-center gap-1 sm:gap-2 rounded-full border border-[#D6D3D1] bg-[#FFFFFF]/95 px-2 py-0.5 sm:px-4 sm:py-1.5 text-[7.5px] sm:text-xs font-medium text-[#57534E] shadow-xs whitespace-nowrap">
+                  <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5 shrink-0">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#10B981]" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-[#10B981]" />
                   </span>
-                  Enquiries Open • {contactInfo.responseExpectation}
+                  <span>Enquiries Open • {contactInfo.responseExpectation}</span>
                 </div>
               </motion.div>
             </div>
@@ -311,7 +351,7 @@ export default function Contact({ previewContactData = null } = {}) {
               initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.55 }}
-              className="hidden md:flex md:col-span-3 flex-col items-center relative"
+              className="flex col-span-3 flex-col items-center relative"
             >
               <motion.div
                 animate={{ y: [0, 10, 0], rotate: [1, -1, 1] }}
@@ -321,7 +361,7 @@ export default function Contact({ previewContactData = null } = {}) {
                 <img
                   src={contactData.rightImage || '/images/about-story.png'}
                   alt="Aajaika Hospitality Team & POS Counter"
-                  className="w-36 lg:w-56 xl:w-64 h-auto object-contain drop-shadow-[0_18px_28px_rgba(67,20,7,0.18)]"
+                  className="w-full max-w-[78px] sm:max-w-[150px] lg:max-w-[224px] xl:max-w-[256px] h-auto object-contain drop-shadow-[0_18px_28px_rgba(67,20,7,0.18)]"
                 />
               </motion.div>
             </motion.div>
@@ -508,7 +548,7 @@ export default function Contact({ previewContactData = null } = {}) {
                   <p className="text-xs font-bold uppercase tracking-wider text-[#6E5D50] mb-2">
                     How can we help?
                   </p>
-                  <div className="flex flex-wrap sm:grid sm:grid-cols-3 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     {purposeOptions.map((opt) => {
                       const Icon = opt.icon;
                       const active = form.enquiryType === opt.value;
@@ -519,16 +559,33 @@ export default function Contact({ previewContactData = null } = {}) {
                           onClick={() =>
                             setForm((prev) => ({ ...prev, enquiryType: opt.value }))
                           }
-                          className={`inline-flex flex-1 min-w-[130px] items-center justify-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition-all cursor-pointer ${
+                          className={`flex items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-all cursor-pointer ${
                             active
-                              ? 'border-transparent bg-gradient-to-r from-[#7C2D12] to-[#B45309] text-white shadow-sm'
-                              : 'border-[#E6DDD0] bg-[#FFFBF5] text-[#5C4D42] hover:border-[#FDBA74] hover:bg-[#FFF7ED] hover:text-[#231710]'
+                              ? 'border-[#B45309] bg-[#FFF7ED] text-[#7C2D12] shadow-xs ring-1 ring-[#F59E0B]/40'
+                              : 'border-[#E6DDD0] bg-white text-[#5C4D42] hover:border-[#FDBA74] hover:bg-[#FFFBF5]'
                           }`}
                         >
-                          <Icon
-                            className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-[#FCD34D]' : 'text-[#9A3412]'}`}
-                          />
-                          <span className="whitespace-nowrap">{opt.label}</span>
+                          <span className="flex items-center gap-2.5 min-w-0">
+                            <span
+                              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
+                                active
+                                  ? 'bg-gradient-to-br from-[#7C2D12] to-[#D97706] text-white'
+                                  : 'bg-[#F5EFE6] text-[#9A3412]'
+                              }`}
+                            >
+                              <Icon className="h-3.5 w-3.5" />
+                            </span>
+                            <span className="text-xs font-bold leading-tight truncate">
+                              {opt.label}
+                            </span>
+                          </span>
+                          <span
+                            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 ${
+                              active ? 'border-[#B45309]' : 'border-[#D6C7B8]'
+                            }`}
+                          >
+                            {active && <span className="h-2 w-2 rounded-full bg-[#B45309]" />}
+                          </span>
                         </button>
                       );
                     })}
@@ -552,11 +609,12 @@ export default function Contact({ previewContactData = null } = {}) {
                         required
                         value={form.name}
                         onChange={updateField('name')}
+                        onBlur={handleBlur('name')}
                         placeholder="Your name"
-                        className="w-full rounded-[11px] border border-[#E6DDD0] bg-[#FFFBF5] pl-10 pr-4 py-2.5 text-sm text-[#1C1917] placeholder-[#A8A29E] focus:bg-[#FFFFFF] focus:border-[#B45309] focus:ring-2 focus:ring-[#F59E0B]/20 focus:outline-none transition-all"
+                        className={`w-full rounded-[11px] border bg-[#FFFBF5] pl-10 pr-4 py-2.5 text-sm text-[#1C1917] placeholder-[#A8A29E] focus:bg-[#FFFFFF] focus:ring-2 focus:outline-none transition-all ${inputBorder('name')}`}
                       />
                     </div>
-                    {errors.name && <p className="mt-1 text-xs text-[#EF4444]">{errors.name}</p>}
+                    {errors.name && <p className="mt-1 text-xs font-medium text-[#EF4444]">{errors.name}</p>}
                   </div>
 
                   <div>
@@ -564,19 +622,22 @@ export default function Contact({ previewContactData = null } = {}) {
                       htmlFor="businessName"
                       className="block text-xs font-bold text-[#231710] mb-1.5"
                     >
-                      Hotel / Property Name
+                      Hotel / Property Name <span className="text-[#EF4444]">*</span>
                     </label>
                     <div className="relative">
                       <Building2 className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A8A29E]" />
                       <input
                         id="businessName"
                         type="text"
+                        required
                         value={form.businessName}
                         onChange={updateField('businessName')}
+                        onBlur={handleBlur('businessName')}
                         placeholder="Your hotel name"
-                        className="w-full rounded-[11px] border border-[#E6DDD0] bg-[#FFFBF5] pl-10 pr-4 py-2.5 text-sm text-[#1C1917] placeholder-[#A8A29E] focus:bg-[#FFFFFF] focus:border-[#B45309] focus:ring-2 focus:ring-[#F59E0B]/20 focus:outline-none transition-all"
+                        className={`w-full rounded-[11px] border bg-[#FFFBF5] pl-10 pr-4 py-2.5 text-sm text-[#1C1917] placeholder-[#A8A29E] focus:bg-[#FFFFFF] focus:ring-2 focus:outline-none transition-all ${inputBorder('businessName')}`}
                       />
                     </div>
+                    {errors.businessName && <p className="mt-1 text-xs font-medium text-[#EF4444]">{errors.businessName}</p>}
                   </div>
 
                   <div>
@@ -594,11 +655,12 @@ export default function Contact({ previewContactData = null } = {}) {
                         required
                         value={form.email}
                         onChange={updateField('email')}
+                        onBlur={handleBlur('email')}
                         placeholder="you@business.com"
-                        className="w-full rounded-[11px] border border-[#E6DDD0] bg-[#FFFBF5] pl-10 pr-4 py-2.5 text-sm text-[#1C1917] placeholder-[#A8A29E] focus:bg-[#FFFFFF] focus:border-[#B45309] focus:ring-2 focus:ring-[#F59E0B]/20 focus:outline-none transition-all"
+                        className={`w-full rounded-[11px] border bg-[#FFFBF5] pl-10 pr-4 py-2.5 text-sm text-[#1C1917] placeholder-[#A8A29E] focus:bg-[#FFFFFF] focus:ring-2 focus:outline-none transition-all ${inputBorder('email')}`}
                       />
                     </div>
-                    {errors.email && <p className="mt-1 text-xs text-[#EF4444]">{errors.email}</p>}
+                    {errors.email && <p className="mt-1 text-xs font-medium text-[#EF4444]">{errors.email}</p>}
                   </div>
 
                   <div>
@@ -606,20 +668,24 @@ export default function Contact({ previewContactData = null } = {}) {
                       htmlFor="phone"
                       className="block text-xs font-bold text-[#231710] mb-1.5"
                     >
-                      Phone Number
+                      Phone Number <span className="text-[#EF4444]">*</span>
                     </label>
                     <div className="relative">
                       <Phone className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A8A29E]" />
                       <input
                         id="phone"
                         type="tel"
+                        inputMode="numeric"
+                        maxLength={10}
+                        required
                         value={form.phone}
                         onChange={updateField('phone')}
-                        placeholder="+91 98765 43210"
-                        className="w-full rounded-[11px] border border-[#E6DDD0] bg-[#FFFBF5] pl-10 pr-4 py-2.5 text-sm text-[#1C1917] placeholder-[#A8A29E] focus:bg-[#FFFFFF] focus:border-[#B45309] focus:ring-2 focus:ring-[#F59E0B]/20 focus:outline-none transition-all"
+                        onBlur={handleBlur('phone')}
+                        placeholder="9876543210"
+                        className={`w-full rounded-[11px] border bg-[#FFFBF5] pl-10 pr-4 py-2.5 text-sm text-[#1C1917] placeholder-[#A8A29E] focus:bg-[#FFFFFF] focus:ring-2 focus:outline-none transition-all ${inputBorder('phone')}`}
                       />
                     </div>
-                    {errors.phone && <p className="mt-1 text-xs text-[#EF4444]">{errors.phone}</p>}
+                    {errors.phone && <p className="mt-1 text-xs font-medium text-[#EF4444]">{errors.phone}</p>}
                   </div>
 
                   <div className="sm:col-span-2">
@@ -633,7 +699,8 @@ export default function Contact({ previewContactData = null } = {}) {
                       id="enquiryType"
                       value={form.enquiryType}
                       onChange={updateField('enquiryType')}
-                      className="w-full rounded-[11px] border border-[#E6DDD0] bg-[#FFFBF5] px-4 py-2.5 text-sm text-[#1C1917] focus:bg-[#FFFFFF] focus:border-[#B45309] focus:ring-2 focus:ring-[#F59E0B]/20 focus:outline-none transition-all cursor-pointer"
+                      onBlur={handleBlur('enquiryType')}
+                      className={`w-full rounded-[11px] border bg-[#FFFBF5] px-4 py-2.5 text-sm text-[#1C1917] focus:bg-[#FFFFFF] focus:ring-2 focus:outline-none transition-all cursor-pointer ${inputBorder('enquiryType')}`}
                     >
                       {enquiryTypeOptions.map((type) => (
                         <option key={type} value={type}>
@@ -641,6 +708,7 @@ export default function Contact({ previewContactData = null } = {}) {
                         </option>
                       ))}
                     </select>
+                    {errors.enquiryType && <p className="mt-1 text-xs font-medium text-[#EF4444]">{errors.enquiryType}</p>}
                   </div>
                 </div>
 
@@ -659,12 +727,13 @@ export default function Contact({ previewContactData = null } = {}) {
                     required
                     value={form.message}
                     onChange={updateField('message')}
+                    onBlur={handleBlur('message')}
                     placeholder="Tell us about your property, POS counters, thermal printers, or questions..."
-                    className="w-full rounded-[11px] border border-[#E6DDD0] bg-[#FFFBF5] px-4 py-3 text-sm text-[#1C1917] placeholder-[#A8A29E] focus:bg-[#FFFFFF] focus:border-[#B45309] focus:ring-2 focus:ring-[#F59E0B]/20 focus:outline-none transition-all"
+                    className={`w-full rounded-[11px] border bg-[#FFFBF5] px-4 py-3 text-sm text-[#1C1917] placeholder-[#A8A29E] focus:bg-[#FFFFFF] focus:ring-2 focus:outline-none transition-all ${inputBorder('message')}`}
                   />
                   <div className="mt-1 flex items-center justify-between">
                     {errors.message ? (
-                      <p className="text-xs text-[#EF4444]">{errors.message}</p>
+                      <p className="text-xs font-medium text-[#EF4444]">{errors.message}</p>
                     ) : (
                       <span />
                     )}
@@ -679,6 +748,7 @@ export default function Contact({ previewContactData = null } = {}) {
                   <div>
                     <label className="flex items-start gap-2.5 text-xs text-[#57534E] cursor-pointer">
                       <input
+                        id="consent"
                         type="checkbox"
                         checked={form.consent}
                         onChange={updateField('consent')}
@@ -689,11 +759,11 @@ export default function Contact({ previewContactData = null } = {}) {
                         <Link to="/privacy" className="text-[#9A3412] font-semibold underline">
                           Privacy Policy
                         </Link>
-                        .
+                        . <span className="text-[#EF4444]">*</span>
                       </span>
                     </label>
                     {errors.consent && (
-                      <p className="mt-1 text-xs text-[#EF4444]">{errors.consent}</p>
+                      <p className="mt-1 text-xs font-medium text-[#EF4444]">{errors.consent}</p>
                     )}
                   </div>
 
